@@ -1,0 +1,37 @@
+pool:
+  name: Azure Pipelines
+  demands: java
+
+steps:
+- task: Bash@3
+  displayName: 'Install and Analyse through PHPSTAN'
+  inputs:
+    targetType: 'inline'
+    script: |
+      php -v
+      ls -l /usr/bin/php*
+      
+      # Composer Install
+      rm composer.lock
+      /usr/bin/php8.2 composer install
+
+      # Run Larastan (PHPStan for Laravel) 
+      ./vendor/bin/phpstan analyse app --configuration=phpstan.neon --memory-limit=2G --error-format=sonarqube > phpstan-result.json || true
+
+      # Run PSALM Analysis (optional, not currently active in pipeline)
+      #./vendor/bin/psalm --output-format=sonarqube > psalm-result.json || true
+
+- task: SonarSource.sonarqube.15B84CA1-B62F-4A2A-A403-89B77A063157.SonarQubePrepare@7
+  displayName: 'Prepare analysis on SonarQube'
+  inputs:
+    SonarQube: 'Sonarqube_Brainvire_Inhouse_server'
+    scannerMode: CLI
+    configMode: manual
+    cliProjectKey: 'bv_laravel_base-sonarqube'
+    cliProjectName: 'bv_laravel_base sonarqube'
+
+- task: SonarSource.sonarqube.6D01813A-9589-4B15-8491-8164AEB38055.SonarQubeAnalyze@7
+  displayName: 'Run Code Analysis'
+
+- task: SonarSource.sonarqube.291ed61f-1ee4-45d3-b1b0-bf822d9095ef.SonarQubePublish@7
+  displayName: 'Publish Quality Gate Result'

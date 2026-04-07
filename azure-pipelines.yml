@@ -1,0 +1,43 @@
+# PHP
+# Test and package your PHP project.
+# Add steps that run tests, save build artifacts, deploy, and more:
+# https://docs.microsoft.com/azure/devops/pipelines/languages/php
+
+trigger:
+  branches:
+    include:
+    - refs/heads/*
+jobs:
+- job: Job_1
+  displayName: Agent job 1
+  pool:
+    vmImage: ubuntu-22.04
+  steps:
+  - checkout: self
+    fetchDepth: 1
+  - task: Bash@3
+    displayName: 'Install and Analyse through PHPSTAN'
+    inputs:
+      targetType: 'inline'
+      script: |
+        # Composer Install
+        # rm composer.lock
+        /usr/bin/php8.2 /usr/bin/composer install
+
+        # Run Larastan (PHPStan for Laravel) analysis
+        ./vendor/bin/phpstan analyse app --configuration=phpstan.neon --memory-limit=2G --error-format=json > phpstan-result.json || true
+
+        # Run PSALM Analysis
+        #./vendor/bin/psalm --output-format=sonarqube > psalm-result.json || true
+  - task: SonarSource.sonarqube.15B84CA1-B62F-4A2A-A403-89B77A063157.SonarQubePrepare@6
+    displayName: Prepare analysis on SonarQube
+    inputs:
+      SonarQube: 2797eb40-90db-4f23-8ee8-186ca3337c66
+      scannerMode: CLI
+      configMode: manual
+      cliProjectKey: bv_laravel_base-sonarqube
+      cliProjectName: 'bv_laravel_base sonarqube  '
+  - task: SonarSource.sonarqube.6D01813A-9589-4B15-8491-8164AEB38055.SonarQubeAnalyze@6
+    displayName: Run Code Analysis
+  - task: SonarSource.sonarqube.291ed61f-1ee4-45d3-b1b0-bf822d9095ef.SonarQubePublish@6
+    displayName: Publish Quality Gate Result
