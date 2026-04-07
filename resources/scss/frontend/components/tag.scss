@@ -1,0 +1,90 @@
+@use "../common/variable" as *;
+@use "../common/mixin" as *;
+
+.tag-demo {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+}
+
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 14px;
+  border-radius: 30px;
+  border: 1px solid transparent;
+  font-family: $font-family-base;
+  font-size: $font-size-body;
+  font-weight: $font-weight-medium;
+  line-height: 1.2;
+  cursor: default;
+  white-space: nowrap;
+
+  &--extra-small {
+    font-size: $font-size-extra-small;
+    padding: 4px 6px;
+  }
+
+  &--live {
+    background-color: $pathpal-grey-bg-color;
+  }
+
+  &--live-white {
+    background-color: $color-bg;
+  }
+
+  &--outline-primary {
+    background-color: transparent;
+    color: $color-primary;
+    border-color: $color-primary;
+  }
+
+  &--outline-primary-bg-blue {
+    background-color: $pathpal-blue-bg-color;
+  }
+
+  &--solid-primary {
+    background-color: $color-primary;
+    color: $color-bg;
+  }
+
+  &--solid-active {
+    background-color: $pathpal-green-bg-color;
+    color: $pathpal-green-color;
+    border-color: $pathpal-green-color;
+  }
+
+  &--booked {
+    background-color: $pathpal-green-booked-bg;
+    color: $pathpal-green-booked-color;
+    border: 1.5px solid $pathpal-green-booked-border;
+    padding: 7px;
+  }
+
+  &--lg {
+    padding: 7px 10px;
+    font-size: $font-size-cta;
+  }
+
+  &--clickable {
+    cursor: pointer;
+  }
+
+  &__dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: $color-error;
+  }
+}
+

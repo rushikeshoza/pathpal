@@ -1,0 +1,208 @@
+@use "../common/variable" as *;
+@use "../common/mixin" as *;
+
+.workshop-review-overlay {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-20;
+  background-color: rgba(208, 208, 208, 0.6);
+}
+
+.workshop-review-modal {
+  width: 100%;
+  max-width: 489px;
+  background-color: $color-bg;
+  border-radius: $font-size-small;
+  box-shadow: 0px 1px 3px 0px rgba(0, 0, 0, 0.102);
+
+  &__body {
+    padding: $spacing-36 $spacing-31 $spacing-30;
+    > * {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .workshop-review-modal__title,
+    .workshop-review-modal__subtitle,
+    .workshop-review-modal__enjoy {
+      max-width: 350px;
+    }
+    .workshop-review-modal__ratings,
+    .workshop-review-modal__actions {
+      max-width: 289px;
+      margin-right: 0;
+    }
+  }
+
+  &__title {
+    margin: 0 auto $spacing-7;
+    font-size: $font-size-calendar-stat-value;
+    font-weight: $font-weight-medium;
+    color: $pathpal-black-color;
+  }
+
+  &__subtitle {
+    margin: 0 auto $spacing-42;
+    font-size: $font-size-card-small;
+    font-weight: $font-weight-regular;
+    color: $pathpal-grey-color;
+  }
+
+  &__enjoy {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: $spacing-19 $font-size-card-title;
+    margin-bottom: $font-size-calendar-stat-value;
+    border: 1px solid rgba(47, 50, 57, 0.1);
+    border-radius: $spacing-8;
+    background-color: $color-bg;
+    gap: $font-size-extra-small;
+
+    &-text {
+      font-size: $font-size-card-small;
+      color: $pathpal-black-color;
+    }
+
+    &-icons {
+      display: flex;
+      align-items: center;
+      gap: $spacing-13;
+    }
+  }
+
+  &__thumb {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: $pathpal-black-color;
+    cursor: pointer;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $master-brand-color;
+    }
+
+    .icon-thumbs-up,
+    .icon-thumbs-down {
+      font-size: $spacing-21;
+    }
+
+    &[aria-pressed="true"] {
+      color: $master-brand-color;
+    }
+  }
+
+  &__ratings {
+    display: flex;
+    justify-content: space-between;
+    gap: $font-size-card-title;
+    margin-bottom: $spacing-47;
+  }
+
+  &__rating {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-15;
+
+    &-label {
+      font-size: $font-size-card-small;
+      color: $pathpal-black-color;
+    }
+  }
+
+  &__stars {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-3;
+  }
+
+  &__star {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    line-height: 0;
+    border-radius: $spacing-4;
+
+    &:focus {
+      outline: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid rgba($master-brand-color, 0.55);
+      outline-offset: 2px;
+    }
+
+    img {
+      display: block;
+      user-select: none;
+      pointer-events: none;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: $spacing-21;
+  }
+
+  &__btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-8;
+
+    &--cancel {
+      background-color: $color-bg;
+
+      &:hover {
+        background-color: $pathpal-grey-bg-color;
+      }
+    }
+
+    &--submit {
+      .workshop-review-modal__arrow {
+        flex-shrink: 0;
+      }
+    }
+  }
+}
+
+@include bp-min($bp-lg) {
+  .workshop-review-modal {
+    max-width: 40vw;
+    &__body {
+      .workshop-review-modal__title,
+      .workshop-review-modal__subtitle,
+      .workshop-review-modal__enjoy {
+        max-width: 34vw;
+      }
+    }
+    .workshop-review-modal__ratings,
+    .workshop-review-modal__actions {
+      max-width: 28.114vw;
+    }
+  }
+}
+
+@include bp-min($bp-xxl) {
+  .workshop-review-modal {
+    max-width: 25.469vw;
+
+    .workshop-review-modal__ratings,
+    .workshop-review-modal__actions {
+      max-width: 19.114vw;
+    }
+  }
+  .workshop-review-modal__enjoy-icons {
+    gap: $spacing-19;
+  }
+}

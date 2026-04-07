@@ -1,0 +1,227 @@
+@use "../common/variable" as *;
+@use "../common/mixin" as *;
+@use "../components/forms" as *;
+
+.home {
+  &__main {
+    &--resources {
+      .home {
+        &__greeting-title {
+          margin-bottom: $spacing-8;
+        }
+        &__greeting-subtitle {
+          font-size: $font-size-card-title;
+        }
+        &__main-top {
+          padding-bottom: $spacing-25;
+        }
+      }
+    }
+  }
+}
+.resources {
+  &-tabs {
+    margin: $font-size-progress-value -20px $spacing-32 0;
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid rgba($pathpal-grey-color, 0.2);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    &::-webkit-scrollbar {
+      height: 0;
+      display: none;
+    }
+    &__tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      font-size: $font-size-card-title;
+      line-height: $spacing-44;
+      cursor: pointer;
+      position: relative;
+      white-space: nowrap;
+      padding: 0 $spacing-26 0 $spacing-25;
+    
+      &.is-active {
+        color: $color-primary;
+      }
+    
+      &.is-active::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 2px;
+        background: $color-primary;
+        border-radius: 2px;
+      }
+    }
+  }
+  &-section {
+    margin: 0 0 $spacing-38;
+    &:not(.is-active):not(.has-next-same-category):not(:last-child) {
+      padding-bottom: $spacing-38;
+      border-bottom: 1px solid $pathpal-border-color;
+    }
+    &__see-all {
+      font-size: 0;
+      .icon-forward-arrow {
+        font-size: $font-size-card-title;
+        position: relative;
+        top: $spacing-4;
+      }
+    }
+    .resources-section__pill {
+      margin-right: auto;
+    }
+  }
+  &-section__title {
+    margin: 0 0 $font-size-progress-value;
+    display: flex;
+    align-items: center;
+    gap: $font-size-card-title;
+    flex-wrap: wrap;
+    font-size: $font-size-card-title;
+    line-height: $spacing-19;
+  }
+  &-section__pill {
+    transform: translateY(-1px);
+  }
+  &-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: $spacing-20;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin-right: -20px;
+    &::-webkit-scrollbar {
+      height: 0;
+      display: none;
+    }
+  }
+  &-card {
+    flex: 0 0 auto;
+    min-width: 231px;
+    max-width: 15.278vw;
+  }
+}
+
+.resources-card__meta {
+  display: inline-block;
+  margin: 0 0 $spacing-4;
+  font-size: $font-size-extra-small;
+  color: $color-primary;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.resource-modal__field {
+  position: relative;
+  margin-bottom: $spacing-20;
+}
+
+.resource-modal__cta {
+  width: 100%;
+  justify-content: center;
+}
+
+.resource-video-modal {
+  position: relative;
+  width: 100%;
+  max-width: 80vw;
+  background: $color-black;
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.resource-video-modal__close {
+  position: absolute;
+  top: $font-size-card-title;
+  right: $font-size-card-title;
+  z-index: 5;
+  border-color: rgba($color-bg, 0.9);
+  color: $color-bg;
+  &:hover {
+    color: $pathpal-black-color;
+  }
+}
+
+.resource-video-modal__video {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: $color-black;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  pointer-events: auto;
+}
+
+.affirmation-modal__close {
+  .icon-Close {
+    font-size: $spacing-20;
+  }
+}
+
+.affirmation-modal__select-chevron {
+  color: $pathpal-black-color;
+  font-size: $spacing-6;
+}
+
+@include bp-min($bp-lg) {
+  .home {
+    &__main {
+      &--resources {
+        .home {
+          &__main-top {
+            margin-bottom: $spacing-30;
+            border-bottom: 0;
+            padding-bottom: 0;
+          }
+          &__greeting-title {
+            margin-bottom: $spacing-5;
+          }
+          &__greeting-subtitle {
+            font-size: $font-size-card-title;
+          }
+        }
+        .resources-tabs {
+          margin-right: 0;
+        }
+        .resources-grid {
+          margin-right: -25px;
+        }
+        .resources-section__see-all {
+          font-size: $font-size-card-title;
+          line-height: $spacing-19;
+        }
+        .icon-forward-arrow {
+          display: none;
+        }
+      }
+    }
+  }
+}
+
+@include bp-min($bp-xl) {
+  .home {
+    &__main {
+      &--resources {
+        .resources-grid {
+          margin-right: -50px;
+        }
+      }
+    }
+  }
+}
+
+@include bp-max($bp-md - 1) {
+  .resource-video-modal {
+    max-width: 95vw;
+  }
+}
+

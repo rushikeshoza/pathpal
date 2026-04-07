@@ -1,0 +1,58 @@
+.likes__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(10px, calc(10px + 0 * (100vw - 375px) / 1137), 10px);
+}
+.likes__left {
+  display: flex;
+  gap: clamp(19px, calc(19px + 0 * (100vw - 375px) / 1137), 19px);
+  align-items: center;
+}
+.likes__item:not(:last-child) {
+  border-bottom: 1px solid #eaeaeb;
+  padding-bottom: clamp(24px, calc(24px + 0 * (100vw - 375px) / 1137), 24px);
+  margin-bottom: clamp(24px, calc(24px + 0 * (100vw - 375px) / 1137), 24px);
+}
+.likes__avatar {
+  width: 52px;
+  height: 51px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.likes__subname {
+  margin-bottom: 0;
+  font-size: clamp(12px, calc(12px + 4 * (100vw - 375px) / 1137), 16px);
+  color: #777b85;
+  line-height: clamp(15px, calc(15px + 3 * (100vw - 375px) / 1137), 18px);
+}
+.likes__name {
+  margin-bottom: clamp(9px, calc(9px + 0 * (100vw - 375px) / 1137), 9px);
+  font-size: clamp(14px, calc(14px + 2 * (100vw - 375px) / 1137), 16px);
+  line-height: clamp(15px, calc(15px + 3 * (100vw - 375px) / 1137), 18px);
+}
+.likes .icon-Like {
+  color: #ff453a;
+  font-size: clamp(12px, calc(12px + 0 * (100vw - 375px) / 1137), 12px);
+}
+.likes__btn--unlike {
+  gap: clamp(10px, calc(10px + 0 * (100vw - 375px) / 1137), 10px);
+}
+.likes__actions {
+  display: flex;
+  gap: clamp(10px, calc(10px + 0 * (100vw - 375px) / 1137), 10px);
+}
+
+@media (max-width: 767px) {
+  .likes__btn--unlike {
+    min-width: clamp(40px, calc(40px + 0 * (100vw - 375px) / 1137), 40px);
+  }
+  .likes__btn--unlike span {
+    display: none;
+  }
+  .likes__btn-text {
+    display: none;
+  }
+}
+
+/*# sourceMappingURL=connections.css.map */

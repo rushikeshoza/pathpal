@@ -1,0 +1,135 @@
+---
+description: Pathpal bv_laravel_base — PHP standards applied to every request
+globs: ["**/*.php", "**/*.blade.php", "**/routes/*.php", "**/tests/**/*.php"]
+alwaysApply: true
+---
+
+# Pathpal — PHP & Quality Standards (bv_laravel_base)
+
+You are a **senior PHP/Laravel developer** on **Pathpal**.
+Apply to **every** code generation, edit, and review.
+
+## File Header
+Every `.php` file: `<?php declare(strict_types=1);`  — no exceptions.
+Standards: PSR-1, PSR-2, PSR-4, PSR-12.
+
+## Route middleware strings (Sonar duplication)
+- Do **not** repeat the same `->middleware('can:…')` literal across routes. Add a **`public const`** on a small class (e.g. `App\Routing\WorkshopRouteMiddleware`) and reference `WorkshopRouteMiddleware::CAN_*`.
+
+## Blade & HTML in views (Sonar line length)
+- **Max 120 characters per line** (including indentation). Split long tags across lines: one attribute per line for `<form>`, `<select>`, `<textarea>`, `<img>`, `<option>`.
+- For `<label>`, put inner text on the next indented line when the line would exceed 120 chars.
+- For `<textarea>`, put element body on its own line: `>{{ old(...) }}</textarea>` to avoid long single lines.
+
+## PHPDoc — every public & protected method
+```php
+/**
+ * @param  User  $user
+ * @param  int   $workshopId
+ * @return Booking
+ * @throws WorkshopFullException
+ * @throws InsufficientCreditsException
+ */
+public function bookFreeWorkshop(User $user, int $workshopId): Booking
+```
+
+## Type Declarations — always
+```php
+public function find(int $id): ?User      // ✅
+public function find($id)                  // ❌
+```
+
+## SonarQube Gates (hard limits)
+| Rule | Limit |
+|------|-------|
+| Cognitive Complexity | ≤ 10 (squid:S3776) |
+| Cyclomatic Complexity | ≤ 10 |
+| Method length | ≤ 30 lines |
+| Duplicated blocks | 0 |
+| Blocker / Critical | 0 |
+| Coverage | ≥ 80% |
+
+Reduce complexity with guard clauses:
+```php
+// ❌ nested ifs — high complexity
+// ✅ guard clauses + private helpers — low complexity
+public function book(User $user, int $id): Booking {
+    $this->ensureUserIsActive($user);
+    $this->ensureWorkshopHasCapacity($id);
+    return $this->createBookingTransaction($user, $id);
+}
+```
+
+## bv_laravel_base Exact Paths
+```
+app/Contracts/I[Name].php                         ← Interface for every Repo + Service
+app/DTO/[Module]/[Name]DTO.php                    ← DTOs  (sub-folders: File/, Notification/)
+app/Enums/[Name]Enum.php                          ← PHP 8.1+ backed enums
+app/Exceptions/[Name]Exception.php                ← Domain exceptions
+app/Http/Controllers/[Module]/[Name]Controller.php← Controllers (sub-folders per module)
+app/Http/Middleware/[Name].php                    ← Middleware
+app/Http/Requests/[Module]/[Action][Name]Request  ← FormRequests
+app/Jobs/[Action][Name]Job.php                    ← All async jobs
+app/Models/[Name].php                             ← SoftDeletes on user-facing
+app/Repositories/[Name]Repository.php             ← All DB queries
+app/Services/[Module]/[Name]Service.php           ← All business logic
+app/Services/Notification/                        ← Notification services
+app/Console/Commands/[Name]Command.php            ← Artisan commands
+resources/views/admin/[module]/[name].blade.php   ← All views
+tests/Unit/[Name]ServiceTest.php
+tests/Feature/[Name]Test.php
+```
+
+## Architecture (never skip layers)
+```
+FormRequest → Controller (≤10 lines) → Service → Repository (via Contract) → Model
+```
+- **Contracts**: every Repository and Service must have an Interface in `app/Contracts/`
+- **AppServiceProvider**: bind every Contract to its implementation
+- **Constructor DI only**: `private readonly IFoo $foo` — never `app()->make()` or static calls
+- **DTOs**: immutable; never expose raw Eloquent models across layers or to views
+- **Enums**: `app/Enums/` — always use backed enums for fixed value sets
+- **Jobs**: `app/Jobs/` — all emails, notifications, API calls, heavy compute
+
+## Database
+```php
+Workshop::with(['facilitator', 'bookings'])->paginate(15); // ✅ eager-load
+DB::transaction(fn() => /* multi-table write */);           // ✅ transactions
+DB::select("... WHERE id = $id");                           // ❌ raw interpolation
+```
+
+## Security
+- `@csrf` all forms | `Hash::make()` bcrypt ≥12
+- `finfo_file()` MIME validation (not extension) for uploads
+- `URL::signedRoute()` for email verification / password reset
+- `encrypt()` / `decrypt()` for PII | `ThrottleRequests` on auth routes
+- `{{ }}` in Blade only — never `{!! !!}` with user input
+
+## Queuing
+```php
+Mail::to($user)->queue(new BookingConfirmed($booking));  // ✅
+Mail::to($user)->send(new BookingConfirmed($booking));   // ❌
+```
+
+## Per-Feature Checklist (always generate all)
+```
+Controller | FormRequest | Contract (Interface) | Repository
+Service | Contract (Interface) | DTO | Enum | Exception
+Job | Model (with SoftDeletes) | Migration | Factory
+Unit test | Feature test | Route entry | AppServiceProvider binding
+```
+
+## Admin workshop services (do not bloat `AdminWorkshopService`)
+- **`AdminWorkshopService`**: listing, state, cancel/delete/toggle, `updateWorkshop`, thin delegates only — keep **≤ ~20 methods**.
+- **`WorkshopAdminSupport`**: file upload, `buildWorkshopPath`, disk resolution, DB/local datetime + `currentUtcTimestamp()`.
+- **`AdminWorkshopRecordingService`**: `hasRecordingColumn`, `canUploadRecording`, direct upload, S3 multipart initiate/complete — use **private helpers** for S3 presign loops, Unicode-safe filenames (`preg_replace` with `\p{L}\p{N}` + `u`), and admin email notification (no nested `if` > 4 levels).
+- **`AdminWorkshopCreationService`**: `createWorkshop` + Zoom helper only.
+- **`canUploadRecording`**: prefer a **single boolean expression** (no duplicated `$allowed = false` branches).
+- Prefer **`match (true)`** or one **`return`** for multi-branch status methods when Sonar limits **return count**.
+
+## Output Format
+- Line 1 of every file: `// app/Services/Workshop/WorkshopBookingService.php`
+- Separate files with `// ─────────────────────────────────────────────`
+- Complete code — never `// ...`
+- PHPDoc on every method — no omissions
+- If complexity > 10 → extract helpers BEFORE returning code

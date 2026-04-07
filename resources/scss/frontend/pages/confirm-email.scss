@@ -1,0 +1,101 @@
+@use "../common/variable" as *;
+@use "../common/mixin" as *;
+@use "../components/btn.scss";
+
+.email-confirm {
+    &__container {
+        margin: 0 auto;
+        width: 100%;
+        padding: 62px 31px 0;
+    }
+    &__logo {
+        margin-bottom: $spacing-40;
+    }
+    &__action {
+        margin-bottom: $font-size-calendar-stat-value;
+    }
+    &__description {
+        margin-bottom: 43px;
+        font-size: $font-size-card-small;
+        &:nth-of-type(2) {
+            margin: $spacing-37 0 $spacing-25;
+        }
+    }
+    &__divider {
+        border-top: 1px solid $grey-inactive-color;
+        margin: 54px 0 $spacing-32;
+    }
+    &__title {
+        font-size: $font-size-modal-title;
+        margin-bottom: $spacing-20;
+    }
+    &__note {
+        font-size: $font-size-extra-small-2;
+        margin: 0;
+        color: $pathpal-grey-color;
+    }
+    &__social,
+    &__contact,
+    &__footer {
+        text-align: center;
+    }
+    &__social {
+        display: flex;
+        justify-content: center;
+        gap: $font-size-small;
+        margin-bottom: $spacing-20;
+        &-link {
+            color: $pathpal-black-color;
+            display: inline-flex;
+            font-size: $spacing-19;
+            &:nth-child(1) {
+                font-size: $font-size-progress-value;
+            }
+        }
+    }
+    &__contact {
+        font-size: $font-size-extra-small-2;
+        margin-bottom: $spacing-19;
+        strong {
+            font-weight: $font-weight-black;
+        }
+        a {
+            color: $pathpal-black-color;
+        }
+    }
+    &__footer {
+        font-size: $font-size-extra-small-2;
+        color: $pathpal-grey-color;
+        margin: 0;
+    }
+    &__copyright {
+        margin-bottom: 2px;
+    }
+}
+
+@include bp-min($bp-md) {
+    .email-confirm {
+        &__container {
+            padding-top: 51px;
+        }
+        &__logo {
+            margin-bottom: 43px;
+        }
+        &__action {
+            max-width: 350px;
+        }
+        .divider {
+            margin-top: 75px;
+        }
+    }
+}
+
+@include bp-min($bp-md) {
+    .email-confirm {
+        &__container {
+           max-width: 52.991vw;
+           padding-left: 0;
+           padding-right: 0;
+        }
+    }
+}

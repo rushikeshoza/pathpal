@@ -1,0 +1,116 @@
+@use "../common/variable" as *;
+@use "../common/mixin" as *;
+
+.alert {
+    margin-bottom: $spacing-20;
+    display: flex;
+    align-items: center;
+    gap: $font-size-small;
+    padding: 14.5px $font-size-card-title;
+    border-radius: $spacing-8;
+    border: 1px solid transparent;
+    font-size: $font-size-card-small;
+    box-shadow: 0px $spacing-6 $font-size-extra-small 0px rgba(0, 0, 0, .071);
+
+    &__icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: $spacing-26;
+    }
+
+    &__content {
+      flex: 1;
+    }
+
+    &__link {
+      text-decoration: underline;
+    }
+
+    &__close {
+      background: none;
+      border: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      padding: 0;
+      font-size: $font-size-card-title;
+    }
+
+    &--error {
+      background-color: $pathpal-error-color;
+      border-color: $color-error;
+      color: $color-error;
+      .alert__link {
+        color: $color-error;
+      }
+      .alert__icon {
+        width: $spacing-26;
+        height: $spacing-26;
+        font-size: $spacing-8;
+        background-color: $color-error;
+        color: $color-white;
+        border-radius: 50%;
+      }
+    }
+
+    &--success {
+      background-color: $pathpal-green-bg-color;
+      border-color: $pathpal-green-color;
+      color: $pathpal-green-color;
+    }
+
+    &--warning {
+      background-color: $pathpal-warning-bg-color;
+      border-color: $pathpal-warning-color;
+      color: $pathpal-warning-color;
+    }
+  }
+
+.toast {
+    display: none;
+    position: fixed;
+    top: $spacing-20;
+    right: $spacing-20;
+    z-index: 1000;
+    padding: $spacing-15;
+    border-radius: $spacing-8;
+    box-shadow: 0 $spacing-4 $spacing-6 rgba(0, 0, 0, 0.1);
+    align-items: center;
+    gap: $font-size-extra-small;
+
+    &.alert--danger {
+        background-color: $pathpal-error-color;
+        border-color: $color-error;
+        color: $color-error;
+    }
+
+    #closeToast {
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: inherit;
+        padding: 0;
+        font-size: $font-size-card-title;
+    }
+}
+
+  @include bp-max($bp-md - 1) {
+    .alert {
+        margin: $spacing-20 0 0;
+     }
+  }
+
+  #workshops-container, #workshop-detail-container .card, #archived-workshops-container{
+    position: relative;
+    #inline-toast-container {
+      .alert {
+        position: absolute;
+        top: -60px;
+        left: 0;
+        width: 100%;
+        z-index: 1;
+        max-width: 600px;
+      }
+    }
+  }

@@ -1,0 +1,386 @@
+@use "../common/variable" as *;
+@use "../common/mixin" as *;
+
+.field {
+    margin-bottom: $spacing-20;
+    label,
+    input {
+        display: block;
+        width: 100%;
+        text-align: left;
+    }
+    label {
+        font-size: $font-size-card-small;
+        color: $pathpal-black-color;
+        margin-bottom: $spacing-7;
+    }
+    span,
+    label {
+        &.error {
+            color: $color-error;
+            font-size: $font-size-small;
+            line-height: $font-size-progress-value;
+            margin-top: $spacing-7;
+            display: block;
+            text-align: left;
+        }
+    }
+    .text-danger,
+    .invalid-feedback {
+        color: $color-error;
+        font-size: $font-size-small;
+        line-height: $font-size-progress-value;
+        margin-top: $spacing-7;
+        display: block;
+        text-align: left;
+    }
+    textarea,
+    select,
+    input {
+        font-size: $font-size-card-small;
+        color: $pathpal-black-color;
+        border: 1px solid $pathpal-border-color;
+        border-radius: $spacing-6;
+        padding: $font-size-extra-small;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, .1);
+        background-color: transparent;
+        width: 100%;
+        line-height: $font-size-progress-value;
+        &::placeholder {
+            color: $pathpal-grey-disabled-color;
+        }
+        &.login__input--password {
+            padding-right: $spacing-30;
+        }
+        &:focus-visible:not([aria-invalid="true"]) {
+            outline-color: $color-focus;
+        }
+        &.input-error,
+        &[aria-invalid="true"] {
+            border-color: $color-error;
+        }
+    }
+    select {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        padding-right: $spacing-26;
+        &:focus {
+            + .icon-down-arrow {
+                transform: translateY(-50%) rotate(180deg);
+            }
+        }
+    }
+    .select {
+        position: relative;
+        .icon-down-arrow {
+            position: absolute;
+            right: $font-size-card-title;
+            top: 50%;
+            font-size: $spacing-6;
+            transform: translateY(-50%);
+            transition: transform 0.3s ease-out;
+        }
+    }
+    &__date {
+        position: relative;
+        &::after {
+            content: "\e91d";
+            position: absolute;
+            right: $font-size-small;
+            top: $spacing-38;
+            pointer-events: none;
+            font-family: "icomoon", sans-serif;
+        }
+    }
+    input[type="date"] {
+        appearance: none;
+        -webkit-appearance: none;
+        position: relative;
+        padding-right: $spacing-40;
+        &::-webkit-calendar-picker-indicator {
+            opacity: 0;
+            position: absolute;
+            right: $font-size-extra-small;
+            width: $spacing-20;
+            height: $spacing-20;
+            cursor: pointer;
+        }
+    }
+    .icon-Invisible {
+        font-size: $font-size-extra-small-2;
+    }
+    .icon-Visible {
+        font-size: $spacing-9;
+    }
+    .login {
+        &__password {
+            position: relative;
+            &-toggle {
+                position: absolute;
+                right: $font-size-extra-small;
+                top: 50%;
+                transform: translateY(-50%);
+                cursor: pointer;
+            }
+            input[type="password"],
+            input[type="text"] {
+                padding-right: $spacing-30;
+            }
+        }
+        &__forgot {
+            font-size: $font-size-card-small;
+        }
+    }
+    &__inner {
+        display: flex;
+        gap: $font-size-extra-small;
+        select,
+        input {
+            width: calc((100% - 10px) / 2);
+        }
+        .field__inner-item {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            width: calc((100% - 10px) / 2);
+            select,
+            input {
+                width: 100%;
+            }
+            .text-danger {
+                color: $color-error;
+                display: block;
+                font-size: $font-size-small;
+                line-height: $font-size-progress-value;
+                margin-top: $spacing-7;
+                text-align: left;
+            }
+        }
+    }
+    input[type="password"] {
+        &::-ms-reveal,
+        &::-ms-clear {
+            display: none;
+        }
+    }
+}
+form {
+    .select2-container--default {
+        .select2-selection--single {
+            font-size: $font-size-card-small;
+            color: $pathpal-black-color;
+            border: 1px solid $pathpal-border-color;
+            border-radius: $spacing-6;
+            padding: $font-size-extra-small;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            background-color: transparent;
+            width: 100%;
+            line-height: $font-size-progress-value;
+            height: auto;
+            text-align: left;
+            .select2-selection__clear {
+                display: none;
+            }
+            .select2-selection__rendered {
+                padding: 0 $spacing-20 0 0;
+                color: $pathpal-black-color;
+                line-height: inherit;
+            }
+            .select2-selection__placeholder {
+                color: $pathpal-grey-disabled-color;
+            }
+            .select2-selection__arrow {
+                top: $spacing-9;
+                b {
+                    border: none;
+                    position: static;
+                    &::after {
+                        content: "\e91a";
+                        font-family: "icomoon", sans-serif;
+                        font-size: $spacing-6;
+                        color: $pathpal-black-color;
+                    }
+                }
+            }
+        }
+        &.select2-container--open {
+            .select2-selection__arrow {
+                b {
+                    &::after {
+                        transform: rotate(180deg);
+                        display: inline-block;
+                    }
+                }
+            }
+        }
+        .select2-results__option--highlighted {
+            &.select2-results__option--selectable {
+                background-color: $pathpal-affirmation-option-alt-bg;
+                color: $pathpal-black-color;
+            }
+        }
+        .select2-results__option--selectable {
+            font-size: $font-size-card-small;
+            color: $pathpal-black-color;
+            line-height: $font-size-progress-value;
+            padding: $font-size-extra-small;
+            &:not(:last-child) {
+                border-bottom: 1px solid $grey-inactive-color;
+            }
+        }
+    }
+}
+.select2-dropdown {
+    &.select2-dropdown--below {
+        border-color: $grey-inactive-color;
+        border-radius: 0 0 $spacing-8 $spacing-8;
+    }
+}
+.select2-search--dropdown {
+    .select2-search__field {
+        &:focus-visible {
+            outline-color: $color-focus;
+        }
+    }
+}
+.select2-container--default {
+    .select2-search--dropdown {
+        .select2-search__field {
+            border-color: $grey-inactive-color;
+        }
+    }
+    li.select2-results__option--selected {
+        background-color: $pathpal-affirmation-option-alt-bg;
+        color: $pathpal-black-color;
+    }
+    li.select2-results__option--highlighted {
+        &.select2-results__option--selectable {
+            background-color: $pathpal-affirmation-option-alt-bg;
+            color: $pathpal-black-color;
+        }
+    }
+    .imoji-flag {
+        font-size: $spacing-20;
+        display: inline-flex;
+        margin-right: $font-size-extra-small;
+    }
+    .select2-flag-option {
+        display: flex;
+        gap: $font-size-extra-small-2;
+        align-items: center;
+    }
+}
+
+.login {
+    &__form {
+        + .signup__login {
+            margin: $spacing-20 0 0;
+            text-align: left;
+        }
+    }
+    &__options {
+        display: flex;
+        align-items: center;
+        gap: $spacing-8;
+        justify-content: space-between;
+        margin-bottom: $spacing-20;
+    }
+}
+
+.checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-8;
+    cursor: pointer;
+    position: relative;
+    font-size: $font-size-card-small;
+    color: $pathpal-grey-disabled-color;
+    &__box {
+        width: $font-size-card-title;
+        height: $font-size-card-title;
+        border: 1px solid $grey-inactive-color;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: $spacing-4;
+    }
+    i {
+        font-size: $spacing-6;
+        display: none;
+    }
+    input {
+        opacity: 0;
+        visibility: hidden;
+        margin: 0;
+        position: absolute;
+        inset: 0;
+        &:checked {
+            + .checkbox__box {
+                background: $master-brand-color;
+                color: $color-white;
+                i {
+                    display: block;
+                }
+            }
+        }
+    }
+}
+
+.toggle {
+    position: relative;
+    display: inline-block;
+    width: 51px;
+    height: $spacing-31;
+    input {
+      opacity: 0;
+      position: absolute;
+      inset: 0;
+      margin: 0;
+        &:checked {
+            + .toggle-slider {
+                background: $master-brand-color;
+                &:before {
+                    transform: translateX(20px);
+                }
+            }
+        }
+    }
+    &-slider {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(120, 120, 128, 0.32);
+      border-radius: $font-size-calendar-stat-value;
+      cursor: pointer;
+      transition: background 0.3s;
+      &::before {
+        content: "";
+        position: absolute;
+        width: $spacing-27;
+        height: $spacing-27;
+        left: 2px;
+        top: 2px;
+        background: $color-white;
+        border-radius: 50%;
+        transition: transform 0.3s;
+      }
+    }
+}
+
+@include bp-max($bp-md - 1) {
+    .toggle {
+        width: 48px;
+        input {
+            &:checked {
+                + .toggle-slider {
+                    &:before {
+                        transform: translateX(17px);
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,185 @@
+.connection-profile__container {
+  margin: 0 auto;
+}
+.connection-profile__title {
+  margin-bottom: clamp(9px, calc(9px + 0 * (100vw - 375px) / 1137), 9px);
+  line-height: clamp(27px, calc(27px + 0 * (100vw - 375px) / 1137), 27px);
+}
+.connection-profile__logo {
+  margin-bottom: clamp(30px, calc(30px + 0 * (100vw - 375px) / 1137), 30px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: clamp(10px, calc(10px + 0 * (100vw - 375px) / 1137), 10px);
+}
+.connection-profile__logo img {
+  width: clamp(40px, calc(40px + 0 * (100vw - 375px) / 1137), 40px);
+}
+.connection-profile__description {
+  margin-bottom: clamp(50px, calc(50px + 0 * (100vw - 375px) / 1137), 50px);
+  font-size: clamp(14px, calc(14px + 0 * (100vw - 375px) / 1137), 14px);
+  line-height: clamp(16px, calc(16px + 0 * (100vw - 375px) / 1137), 16px);
+  color: #777b85;
+}
+.connection-profile__header {
+  display: flex;
+  align-items: center;
+  gap: clamp(25px, calc(25px + 0 * (100vw - 375px) / 1137), 25px);
+  margin-bottom: clamp(50px, calc(50px + 0 * (100vw - 375px) / 1137), 50px);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+}
+.connection-profile__header::-webkit-scrollbar {
+  display: none;
+}
+.connection-profile__step {
+  margin-bottom: 0;
+  font-size: clamp(12px, calc(12px + 0 * (100vw - 375px) / 1137), 12px);
+  color: #cecece;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, calc(10px + 0 * (100vw - 375px) / 1137), 10px);
+  min-width: fit-content;
+}
+.connection-profile__step:not(.complete) .icon-check-mark {
+  display: none;
+}
+.connection-profile__step.complete .progress-value {
+  display: none;
+}
+.connection-profile__step .progress-wrapper {
+  background-color: #f4f6f8;
+  color: #cecece;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: clamp(22px, calc(22px + 0 * (100vw - 375px) / 1137), 22px);
+  height: clamp(22px, calc(22px + 0 * (100vw - 375px) / 1137), 22px);
+  border-radius: 50%;
+}
+.connection-profile__step.complete, .connection-profile__step.in-progress {
+  color: #777b85;
+}
+.connection-profile__step.complete .progress-wrapper, .connection-profile__step.in-progress .progress-wrapper {
+  background-color: #573eff;
+  color: #fff;
+}
+.connection-profile__step .icon-check-mark {
+  position: relative;
+  top: 1px;
+  font-size: 8px;
+}
+.connection-profile__label {
+  margin-bottom: clamp(20px, calc(20px + 0 * (100vw - 375px) / 1137), 20px);
+  display: inline-block;
+  font-size: clamp(14px, calc(14px + 0 * (100vw - 375px) / 1137), 14px);
+}
+.connection-profile__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(10px, calc(10px + 0 * (100vw - 375px) / 1137), 10px);
+}
+.connection-profile__options + .connection-profile__options {
+  margin-top: clamp(10px, calc(10px + 0 * (100vw - 375px) / 1137), 10px);
+}
+.connection-profile span.connection-profile__label {
+  margin-bottom: 0;
+  color: #777b85;
+  font-size: clamp(14px, calc(14px + 0 * (100vw - 375px) / 1137), 14px);
+}
+.connection-profile__section {
+  margin-bottom: clamp(50px, calc(50px + 0 * (100vw - 375px) / 1137), 50px);
+}
+.connection-profile__section--toggle {
+  display: flex;
+  justify-content: space-between;
+  gap: clamp(20px, calc(20px + 0 * (100vw - 375px) / 1137), 20px);
+  align-items: center;
+  margin: clamp(47px, calc(47px + 0 * (100vw - 375px) / 1137), 47px) 0 0;
+}
+.connection-profile__section textarea {
+  border-color: #eaeaeb;
+  resize: none;
+  padding: clamp(19px, calc(19px + 0 * (100vw - 375px) / 1137), 19px) clamp(24px, calc(24px + 0 * (100vw - 375px) / 1137), 24px) clamp(20px, calc(20px + 0 * (100vw - 375px) / 1137), 20px);
+  height: clamp(57px, calc(57px + 0 * (100vw - 375px) / 1137), 57px);
+  overflow: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.connection-profile__section textarea::-webkit-scrollbar {
+  display: none;
+}
+.connection-profile__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.connection-profile__footer .btn {
+  width: clamp(138px, calc(138px + 0 * (100vw - 375px) / 1137), 138px);
+}
+.connection-profile__counter {
+  text-align: right;
+  font-size: clamp(14px, calc(14px + 0 * (100vw - 375px) / 1137), 14px);
+  color: #777b85;
+  margin-top: clamp(8px, calc(8px + 0 * (100vw - 375px) / 1137), 8px);
+  display: block;
+}
+.connection-profile__form textarea {
+  resize: vertical;
+}
+.connection-profile__form + .connection-profile__footer {
+  margin-top: clamp(30px, calc(30px + 0 * (100vw - 375px) / 1137), 30px);
+}
+.connection-profile .connection-start__container .connection-start__title {
+  font-size: clamp(26px, calc(26px + 6 * (100vw - 375px) / 1137), 32px);
+}
+.connection-profile .connection-start__container .connection-start__text {
+  font-size: clamp(18px, calc(18px + 0 * (100vw - 375px) / 1137), 18px);
+  line-height: clamp(44px, calc(44px + 0 * (100vw - 375px) / 1137), 44px);
+}
+.connection-profile .connection-start__container .connection-start__pill {
+  background-color: #f4f6f8;
+  padding: clamp(8px, calc(8px + 0 * (100vw - 375px) / 1137), 8px) clamp(20px, calc(20px + 0 * (100vw - 375px) / 1137), 20px);
+  border-radius: clamp(30px, calc(30px + 0 * (100vw - 375px) / 1137), 30px);
+  color: #b7b7b7;
+  white-space: nowrap;
+}
+.connection-profile .connection-start__container .connection-start__description {
+  margin-bottom: clamp(64px, calc(64px + 0 * (100vw - 375px) / 1137), 64px);
+  color: #777b85;
+  font-size: clamp(14px, calc(14px + 0 * (100vw - 375px) / 1137), 14px);
+}
+
+.kyc--connection-profile {
+  align-items: flex-start;
+}
+
+@media (min-width: 768px) {
+  .connection-profile {
+    padding-top: clamp(50px, calc(50px + 0 * (100vw - 375px) / 1137), 50px);
+  }
+  .connection-profile__container {
+    max-width: 45vw;
+  }
+}
+@media (min-width: 1200px) {
+  .connection-profile__header {
+    margin-bottom: 6.68vw;
+  }
+  .connection-profile__container {
+    max-width: 38.69vw;
+  }
+  .connection-profile__form {
+    max-width: 28.042vw;
+  }
+  .connection-profile__form + .connection-profile__footer {
+    margin-top: 4.96vw;
+  }
+  .connection-profile__title {
+    margin-bottom: 4px;
+  }
+}
+
+/*# sourceMappingURL=connection-profile.css.map */

@@ -1,0 +1,24 @@
+/**
+ * Workshop admin — DataTables status badges (explicit bg; theme can flatten .bg-*)
+ */
+#workshops-table {
+    .badge.badge-workshop-status--archived {
+        background-color: #495057 !important;
+        background-image: none !important;
+        color: #fff !important;
+    }
+
+    th.workshop-title-cell,
+    td.workshop-title-cell {
+        max-width: 260px;
+    }
+
+    td.workshop-title-cell {
+        .workshop-title-ellipsis {
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
+}

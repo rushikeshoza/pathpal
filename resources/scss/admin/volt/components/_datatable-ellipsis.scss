@@ -1,0 +1,22 @@
+/**
+ * Admin DataTables — consistent one-line truncation with ellipsis.
+ */
+
+.datatable-ellipsis {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#workplace-table,
+#workplace-employee-users-table,
+#workplace-services-table,
+#workshop-categories-table,
+#workshop-bookings-management-table,
+#workshop-booking-participants-table {
+    th.datatable-ellipsis-cell,
+    td.datatable-ellipsis-cell {
+        max-width: 260px;
+    }
+}

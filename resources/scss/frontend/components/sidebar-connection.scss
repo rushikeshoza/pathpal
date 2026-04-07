@@ -1,0 +1,177 @@
+@use "../common/variable" as *;
+@use "../common/mixin" as *;
+
+.sidebar {
+  &-connection {
+    border-bottom: 1px solid $pathpal-border-color;
+    padding-bottom: $spacing-35;
+    &__title {
+      font-size: $font-size-extra-small;
+      line-height: $font-size-small;
+      margin-bottom: $spacing-20;
+    }
+    .icon-down-arrow {
+      font-size: $spacing-6;
+    }
+    &__list,
+    &__sub-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }
+    &__label {
+      font-size: $font-size-card-title;
+      line-height: $spacing-19;
+      margin-right: $spacing-4;
+    }
+    &__sub-item {
+      &:not(:last-child) {
+        margin-bottom: $font-size-card-title;
+      }
+    }
+    &__link {
+      background-color: transparent;
+      border: none;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      position: relative;
+      color: $pathpal-black-color;
+      &--parent {
+        padding-right: $spacing-15;
+      }
+      &--active {
+        color: $master-brand-color;
+      }
+    }
+    &__badge {
+      border: 1px solid rgba(87, 62, 255, .502);
+      background-color: rgba(87, 62, 255, .102);
+      color: $pathpal-badge-color;
+      font-size: $spacing-9;
+      line-height: $font-size-extra-small-2;
+      padding: 0 $spacing-4;
+      border-radius: 2px;
+    }
+    &__icon {
+      margin-right: $font-size-extra-small-2;
+    }
+    &__item {
+      &:not(:last-child) {
+        margin-bottom: $font-size-card-title;
+      }
+      .sidebar-connection__sub-list {
+        padding: $font-size-card-title $spacing-27 0;
+        display: none;
+      }
+    }
+    &__item--active {
+      .sidebar-connection__sub-list {
+        display: block;
+      }
+      .sidebar-connection__chevron {
+        transform: rotate(180deg);
+        top: 1px;
+      }
+    }
+    .icon-Conversations,
+    .icon-suggested-profiles,
+    .icon-Recent-Comunity-Queue {
+      font-size: $font-size-card-title;
+    }
+    &__chevron {
+      position: absolute;
+      top: -3px;
+      right: 0;
+    }
+  }
+}
+
+.home {
+  &__workshops-heading {
+    .home__greeting-subtitle {
+      font-size: $font-size-card-title;
+    }
+  }
+}
+
+@include bp-max($bp-lg - 1) {
+  .home__filter-likes-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: $spacing-8;
+    z-index: 20;
+    display: none;
+    min-width: 351px;
+    box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, .071);
+    background-color: $color-bg;
+    border-radius: $spacing-8;
+
+    &.is-open {
+      display: block;
+    }
+  }
+  .sidebar-connection {
+    border: 0;
+    padding: $spacing-13 $font-size-card-title $font-size-progress-value;
+    &__title {
+      font-size: $font-size-card-small;
+      font-weight: $font-weight-semibold;
+      line-height: $spacing-30;
+      margin-bottom: $spacing-8;
+      display: flex;
+      justify-content: space-between;
+      gap: $spacing-8;
+      align-items: center;
+      .icon-Close {
+        font-size: $spacing-20;
+        cursor: pointer;
+      }
+    }
+    &__label {
+      font-size: $font-size-card-small;
+      line-height: $spacing-30;
+    }
+    &__icon {
+      margin-right: $spacing-9;
+    }
+    &__item {
+      &:not(:last-child) {
+        margin-bottom: 0;
+      }
+      .sidebar-connection__sub-list {
+        padding: $spacing-3 $spacing-20 $spacing-9 $spacing-40;
+      }
+      &--active {
+        .sidebar-connection__chevron {
+          transform: rotate(180deg);
+          top: $spacing-8;
+        }
+      }
+    }
+    &__sub-item {
+      &:not(:last-child) {
+        margin-bottom: 0;
+      }
+    }
+    &__chevron {
+      top: $spacing-6;
+    }
+  }
+}
+
+@include bp-max($bp-xs) {
+  .home__filter-likes-dropdown {
+    min-width: 290px;
+  }
+}
+
+@include bp-min($bp-lg) {
+  .home {
+    &__sidebar {
+      background-color: $pathpal-sidebar-bg-color;
+    }
+  }
+}

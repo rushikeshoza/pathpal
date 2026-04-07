@@ -1,0 +1,118 @@
+@use "../common/variable" as *;
+@use "../common/mixin" as *;
+
+// Reusable custom listbox (button + list). Use anywhere; init via custom-select.js
+.custom-select {
+    position: relative;
+    width: 100%;
+
+    &.is-open {
+        .custom-select__list:not([hidden]) {
+            margin-top: $font-size-extra-small;
+            box-shadow: 0 1px $spacing-3 $color-shadow-light;
+        }
+    }
+}
+
+.custom-select__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: $font-size-extra-small $font-size-small;
+    font-size: $font-size-card-small;
+    color: $pathpal-grey-disabled-color;
+    background: $color-bg;
+    border: 1px solid $grey-inactive-color;
+    border-radius: $spacing-6;
+    box-shadow: $pathpal-select-shadow;
+    cursor: pointer;
+    appearance: none;
+    text-align: left;
+    transition: border-color 0.15s ease;
+    line-height: $font-size-progress-value;
+    &[aria-expanded="true"] .custom-select__chevron {
+        transform: rotate(180deg);
+    }
+}
+
+.custom-select__value {
+    flex: 1;
+    min-width: 0;
+    color: $pathpal-grey-disabled-color;
+}
+
+.custom-select__chevron {
+    flex-shrink: 0;
+    margin-left: $spacing-8;
+    font-size: $spacing-6;
+    color: $pathpal-grey-disabled-color;
+    transition: transform 0.2s ease;
+}
+
+.custom-select__list {
+    margin: $spacing-4 0 0;
+    padding: 0;
+    background: $color-bg;
+    border: 1px solid $grey-inactive-color;
+    border-radius: $spacing-8;
+    box-shadow: 0 $spacing-4 $font-size-card-title $color-shadow-light;
+    list-style: none;
+    max-height: 220px;
+    overflow-y: auto;
+    position: relative;
+    left: 0;
+    right: 0;
+    z-index: 10;
+
+    &[hidden] {
+        display: none !important;
+    }
+    &:not([hidden]) {
+        display: block;
+    }
+}
+
+.custom-select__option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: $font-size-extra-small $font-size-small;
+    color: $pathpal-black-color;
+    cursor: pointer;
+    transition: background 0.15s ease;
+    border-bottom: 1px solid $grey-inactive-color;
+    font-size: $font-size-card-small;
+    line-height: $spacing-19;
+
+    &:last-child {
+        border-bottom: none;
+    }
+    &:hover {
+        background-color: $pathpal-affirmation-option-alt-bg;
+    }
+}
+
+.custom-select__option--selected {
+    background-color: transparent;
+    color: $master-brand-color;
+}
+
+.custom-select__check {
+    margin-left: $spacing-8;
+    opacity: 0;
+    position: relative;
+    top: $spacing-3;
+    font-size: $spacing-8;
+    display: inline-flex;
+    align-items: center;
+
+    .icon-check-mark {
+        font-size: inherit;
+        line-height: 1;
+    }
+
+    .custom-select__option--selected & {
+        opacity: 1;
+    }
+}

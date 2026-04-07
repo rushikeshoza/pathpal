@@ -1,0 +1,954 @@
+@use "../common/variable" as *;
+@use "../common/mixin" as *;
+
+.dm-page {
+    height: calc(100vh - 84px);
+    min-height: calc(100vh - 84px);
+    overflow: hidden;
+}
+
+.dm-page .home__body {
+    align-items: stretch;
+    flex-wrap: nowrap;
+    height: calc(100vh - 84px);
+    min-height: calc(100vh - 84px);
+    overflow: hidden;
+}
+
+
+.dm-page .community-sidebar__conversation-slot {
+    margin-top: $spacing-39;
+    padding-top: $spacing-42;
+    border-top: 1px solid $pathpal-border-color;
+}
+
+.dm-page .conversation-sidebar-panel {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-24;
+}
+
+.dm-page .conversation-sidebar-panel__search {
+    position: relative;
+}
+
+.dm-page .conversation-sidebar-panel__search-icon {
+    position: absolute;
+    top: 50%;
+    left: $font-size-card-small;
+    color: $pathpal-grey-color;
+    font-size: $spacing-13;
+    transform: translateY(-50%);
+}
+
+.dm-page .conversation-sidebar-panel__search-input {
+    width: 100%;
+    height: $spacing-42;
+    border: 1px solid $pathpal-grey-bg-color;
+    border-radius: $spacing-6;
+    background: $pathpal-grey-bg-color;
+    padding: 0 $font-size-card-small 0 $spacing-38;
+    color: $pathpal-grey-color;
+    font-size: $font-size-card-small;
+    outline: none;
+    line-height: $font-size-progress-value;
+}
+
+.dm-page .conversation-sidebar-panel__search-input:focus {
+    border-color: $master-brand-color;
+    background: $color-white;
+}
+
+.dm-page .conversation-sidebar-panel__empty {
+    display: none;
+    margin: 0;
+    color: $pathpal-grey-color;
+    font-size: $spacing-13;
+    line-height: 1.6;
+}
+
+.dm-page .conversation-sidebar-panel__threads {
+    max-height: calc(100vh - 440px);
+    overflow-y: auto;
+}
+
+.dm-page .conversation-thread-item:not(:last-child) .conversation-thread {
+    border-bottom: 1px solid $pathpal-border-color;
+    margin-bottom: $spacing-13;
+}
+
+.dm-page .conversation-thread {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: $font-size-small;
+    align-items: center;
+    padding: $font-size-card-small 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.dm-page .conversation-thread:hover,
+.dm-page .conversation-thread.is-active {
+    background: $pathpal-grey-bg-color;
+
+    .conversation-thread__time,
+    .conversation-thread__status {
+        color: $color-primary;
+    }
+    .conversation-thread__preview  {
+        color: $pathpal-black-color;
+    }
+}
+
+.dm-page .conversation-thread-item {
+    display: block;
+    width: 100%;
+
+    &:hover,
+    &:has(.conversation-thread.is-active) {
+        background: $pathpal-grey-bg-color;
+    }
+}
+
+.dm-page .conversation-thread__avatar,
+.dm-page .conversation-thread__avatar-image {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+}
+
+.dm-page .conversation-thread__avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: $master-brand-color;
+    color: $color-white;
+    font-size: $font-size-h3;
+}
+
+.dm-page .conversation-thread__avatar-image {
+    object-fit: cover;
+    display: block;
+}
+
+.dm-page .conversation-thread__content {
+    min-width: 0;
+}
+
+.dm-page .conversation-thread__top-row,
+.dm-page .conversation-thread__bottom-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $spacing-8;
+}
+
+.dm-page .conversation-thread__name {
+    color: $pathpal-dm-text-color;
+    font-size: $font-size-card-small;
+    line-height: $font-size-progress-value;
+}
+
+.dm-page .conversation-thread__time,
+.dm-page .conversation-thread__status {
+    color: $pathpal-grey-color;
+    font-size: $font-size-extra-small;
+    line-height: $font-size-progress-value;
+    flex-shrink: 0;
+    min-width: $spacing-30;
+    text-align: right;
+}
+
+.dm-page .conversation-thread__status {
+    .icon-check-mark {
+        font-size: $spacing-8;
+    }
+}
+
+.dm-page .conversation-thread__time.has-unread {
+    color: $master-brand-color;
+}
+
+.dm-page .conversation-thread__preview {
+    color: $pathpal-grey-color;
+    font-size: $font-size-small;
+    line-height: $font-size-progress-value;
+    flex: 1;
+}
+
+.dm-page .conversation-thread__badge {
+    min-width: $spacing-20;
+    height: $spacing-20;
+    padding: 0 $spacing-6;
+    border-radius: 999px;
+    background: $master-brand-color;
+    color: $color-white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: $font-size-extra-small-2;
+}
+
+.dm-page .conversation-thread__count {
+    min-width: $font-size-card-small;
+    height: $font-size-card-small;
+    border-radius: 50%;
+    background-color: $color-primary;
+    color: $color-white;
+    font-size: $font-size-extra-small;
+    line-height: $font-size-small;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: $spacing-2;
+}
+
+.dm-page .conversation-sidebar-panel__trigger {
+    display: flex;
+    justify-content: center;
+    padding: $spacing-8 0 0;
+}
+
+.dm-page .conversation-sidebar-panel__trigger[hidden] {
+    display: none !important;
+}
+
+.dm-page .dm-stage {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    background: $color-white;
+    display: flex;
+    flex-direction: column;
+}
+
+.dm-page .conversation-stage {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+.dm-page .conversation-stage__empty,
+.dm-page .conversation-stage__panel {
+    width: 100%;
+}
+
+.dm-page .conversation-stage__empty[hidden],
+.dm-page .conversation-stage__panel[hidden] {
+    display: none !important;
+}
+
+.dm-page .conversation-stage__empty {
+    display: flex;
+    flex: 1;
+    padding: $spacing-27 52px;
+    flex-direction: column;
+}
+
+.dm-page .conversation-stage__name {
+    color: $pathpal-black-color;
+    font-size: $font-size-card-small;
+    line-height: $spacing-16;
+    margin-bottom: 0;
+}
+
+.dm-page .conversation-stage__empty-text {
+    margin-bottom: 0;
+}
+
+.dm-page .conversation-stage__empty-action {
+    margin-top: $spacing-16;
+    display: inline-block;
+}
+
+.dm-page .conversation-stage__panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+.dm-page .conversation-stage__header {
+    position: relative;
+    padding: $spacing-24 $spacing-27 $spacing-24;
+    border-bottom: 1px solid $pathpal-border-color;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $spacing-16;
+}
+
+.dm-page .conversation-stage__header-user {
+    display: flex;
+    align-items: center;
+    gap: $font-size-small;
+}
+
+.dm-page .conversation-stage__actions {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.dm-page .conversation-stage__actions-toggle {
+    width: $spacing-28;
+    height: $spacing-28;
+    border-radius: $spacing-8;
+    background: $pathpal-grey-bg-color;
+    color: $pathpal-black-color;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 0;
+    padding: 0;
+
+    .icon-Report {
+        font-size: $font-size-card-title;
+    }
+}
+
+.dm-page .conversation-stage__actions-menu {
+    position: absolute;
+    top: calc(100% + 9px);
+    right: 0;
+    min-width: 181px;
+    padding: $spacing-9 0;
+    border: 1px solid $grey-inactive-color;
+    border-radius: $spacing-8;
+    background: $color-white;
+    box-shadow: $pathpal-select-shadow;
+    z-index: 5;
+}
+
+.dm-page .conversation-stage__actions-menu[hidden] {
+    display: none !important;
+}
+
+.dm-page .conversation-stage__actions-title {
+    margin: 0;
+    padding: 0 $spacing-16;
+    font-size: $font-size-card-small;
+    line-height: $spacing-30;
+    font-weight: $font-weight-semibold;
+    margin-bottom: $spacing-4;
+}
+
+.dm-page .conversation-stage__actions-item {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    padding: 0 $spacing-16;
+    font-size: $font-size-card-small;
+    line-height: $spacing-30;
+    text-align: left;
+    cursor: pointer;
+}
+
+.dm-page .conversation-stage__actions-item:hover {
+    background: $pathpal-grey-bg-color;
+    color: $master-brand-color;
+}
+
+.dm-page .conversation-stage__avatar,
+.dm-page .conversation-stage__avatar-image {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+}
+
+.dm-page .conversation-stage__avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #8b79ff, #5e3dff);
+    color: $color-white;
+    font-size: $font-size-card-title;
+    font-weight: 700;
+}
+
+.dm-page .conversation-stage__avatar-image {
+    object-fit: cover;
+    display: block;
+}
+
+.dm-page .conversation-stage__messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: $spacing-25 52px;
+}
+
+.dm-page .conversation-message {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    margin-bottom: $font-size-progress-value;
+}
+
+.dm-page .conversation-message__datetime {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-2;
+    width: 100%;
+    margin: 0 0 $spacing-7;
+    color: $pathpal-grey-color;
+    font-size: $font-size-extra-small;
+    line-height: $spacing-20;
+    text-align: center;
+}
+
+.dm-page .conversation-message__datetime .conversation-stage__date,
+.dm-page .conversation-message__datetime .conversation-message__time {
+    margin: 0;
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+.dm-page .conversation-message--mine .conversation-message__bubble {
+    align-self: flex-end;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-4;
+}
+
+.conversation-stage__header-back {
+    width: $spacing-28;
+    height: $spacing-28;
+    background-color: $pathpal-grey-bg-color;
+    border-radius: $spacing-8;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: $font-size-progress-value;
+
+    .icon-back-arrow {
+        font-size: $font-size-card-title;
+        color: $pathpal-black-color;
+    }
+}
+
+.dm-page .conversation-message:not(.conversation-message--mine) .conversation-message__bubble {
+    align-self: flex-start;
+}
+
+.dm-page .conversation-message__bubble {
+    max-width: min(275px, 78%);
+    overflow: visible;
+    img {
+        border-radius: $spacing-8;
+    }
+}
+
+.dm-page .conversation-message--mine .conversation-message__bubble>div.no-image {
+    background-color: $color-primary;
+    color: $color-white;
+    padding: $font-size-small $font-size-card-small;
+    border-radius: $font-size-progress-value;
+    font-size: $font-size-card-small;
+    line-height: $font-size-progress-value;
+    max-width: fit-content;
+    margin-left: auto;
+    position: relative;
+
+    &:after {
+        content: '';
+        background: url('../../../../resources/images/tail-right.png') no-repeat center / contain;
+        width: $spacing-24;
+        display: inline-block;
+        position: absolute;
+        right: -8px;
+        height: $spacing-20;
+        bottom: 0px;
+        left: unset;
+    }
+}
+
+.dm-page .conversation-message__bubble>div.no-image {
+    background-color: $pathpal-grey-bg-color;
+    color: $pathpal-black-color;
+    padding: $font-size-small $font-size-card-small;
+    border-radius: $font-size-progress-value;
+    font-size: $font-size-card-small;
+    line-height: $font-size-progress-value;
+    max-width: fit-content;
+    margin-left: auto;
+    position: relative;
+
+    &:after {
+        content: '';
+        background: url('../../../../resources/images/left-tails.png') no-repeat center / contain;
+        width: $font-size-progress-value;
+        display: inline-block;
+        position: absolute;
+        left: -6px;
+        height: $spacing-20;
+        bottom: 0;
+    }
+}
+
+.dm-page .conversation-stage__composer {
+    padding: $font-size-progress-value 52px $spacing-24;
+}
+
+.dm-page .conversation-stage__status {
+    display: none;
+    margin-bottom: $spacing-10;
+    color: $color-error;
+    font-size: $spacing-13;
+}
+
+.dm-page .conversation-stage__status.is-visible {
+    display: block;
+}
+
+.dm-page .conversation-stage__attachment-preview {
+    margin-bottom: $font-size-card-small;
+}
+
+.dm-page .conversation-stage__attachment-card {
+    position: relative;
+    display: inline-flex;
+    border-radius: $font-size-progress-value;
+    overflow: hidden;
+    background: #f5f6fb;
+    border: 1px solid #ececf2;
+}
+
+.dm-page .conversation-stage__attachment-image {
+    display: block;
+    width: 116px;
+    height: 116px;
+    object-fit: cover;
+}
+
+.dm-page .conversation-stage__attachment-remove {
+    position: absolute;
+    top: $spacing-8;
+    right: $spacing-8;
+    width: $spacing-28;
+    height: $spacing-28;
+    border: 0;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(32, 37, 56, 0.72);
+    color: $color-white;
+    cursor: pointer;
+}
+
+.dm-page .conversation-stage__attachment-name {
+    margin: $spacing-8 0 0;
+    color: $pathpal-black-color;
+    font-size: $font-size-small;
+    line-height: 1.4;
+}
+
+.dm-page .conversation-stage__form {
+    display: flex;
+    align-items: center;
+    gap: $font-size-extra-small-2;
+}
+
+.dm-page .conversation-stage__icon-btn,
+.dm-page .conversation-stage__send-btn {
+    width: $spacing-32;
+    height: $spacing-32;
+    border: 0;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.dm-page .conversation-stage__icon-btn {
+    background: $grey-inactive-color;
+    color: $pathpal-grey-color;
+    cursor: pointer;
+}
+
+.dm-page .conversation-stage__icon-btn.is-selected {
+    background: rgba(122, 77, 255, 0.12);
+}
+
+.dm-page .conversation-stage__send-btn {
+    background: $grey-inactive-color;
+    color: $color-white;
+    position: absolute;
+    right: $spacing-8;
+    top: $spacing-8;
+}
+
+.dm-page .conversation-stage__send-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.dm-page .conversation-stage__input-container {
+    flex: 1;
+    position: relative;
+}
+
+.dm-page .conversation-stage__input {
+    height: 48px;
+    border: 1px solid $pathpal-grey-bg-color;
+    border-radius: 999px;
+    background: $pathpal-grey-bg-color;
+    padding: 0 $font-size-progress-value;
+    color: $pathpal-black-color;
+    font-size: $font-size-card-small;
+    outline: none;
+    width: 100%;
+    padding-right: $spacing-50;
+}
+
+.dm-page .conversation-stage__input::placeholder {
+    color: $pathpal-grey-disabled-color;
+    font-size: $font-size-card-small;
+    line-height: $font-size-progress-value;
+}
+
+.dm-page .conversation-stage__input:focus {
+    border-color: $master-brand-color;
+    background: $color-white;
+}
+
+.dm-page .conversation-report-modal[hidden],
+.dm-page .conversation-confirm-modal[hidden] {
+    display: none !important;
+}
+
+.dm-page .conversation-report-modal,
+.dm-page .conversation-confirm-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: $spacing-24;
+}
+
+.dm-page .conversation-report-modal__backdrop,
+.dm-page .conversation-confirm-modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(26, 28, 39, 0.16);
+}
+
+.dm-page .conversation-report-modal__dialog,
+.dm-page .conversation-confirm-modal__dialog {
+    position: relative;
+    background: $color-white;
+    box-shadow: 0 $font-size-modal-title 48px rgba(25, 27, 38, 0.18);
+}
+
+.dm-page .conversation-report-modal__dialog {
+    width: min(100%, 452px);
+    padding: $spacing-32 $spacing-28 $spacing-26;
+    border-radius: $spacing-20;
+}
+
+.dm-page .conversation-confirm-modal__dialog {
+    width: min(100%, 598px);
+    padding: $spacing-36 $font-size-progress-value $spacing-30;
+    border-radius: $font-size-progress-value;
+    border: 1px solid $grey-inactive-color;
+    text-align: center;
+}
+
+.dm-page .conversation-confirm-modal__close {
+    position: absolute;
+    top: $font-size-progress-value;
+    right: $font-size-progress-value;
+    width: $spacing-36;
+    height: $spacing-36;
+    border: 1px solid $pathpal-border-color;
+    border-radius: 50%;
+    background: $color-white;
+    color: $pathpal-black-color;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: $font-size-calendar-stat-value;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.dm-page .conversation-confirm-modal__icon {
+    width: $spacing-42;
+    height: $spacing-42;
+    margin: 0 0 $font-size-progress-value;
+    border-radius: $spacing-10;
+    background: $grey-inactive-color;
+    color: $pathpal-black-color;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dm-page .conversation-confirm-modal__title {
+    margin: 0;
+    font-size: $font-size-calendar-stat-value;
+    font-weight: $font-weight-semibold;
+    line-height: 1.3;
+}
+
+.dm-page .conversation-confirm-modal__text {
+    max-width: 420px;
+    margin: $font-size-card-small auto 0;
+    color: $pathpal-black-color;
+    font-size: $font-size-h3;
+    line-height: 1.65;
+}
+
+.dm-page .conversation-confirm-modal__actions {
+    margin-top: $spacing-28;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-16;
+}
+
+.dm-page .conversation-confirm-modal__button {
+    width: 100%;
+    min-height: $spacing-56;
+    border-radius: $font-size-small;
+    border: 1px solid $pathpal-border-color;
+    font-size: $font-size-h3;
+    font-weight: $font-weight-semibold;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.dm-page .conversation-confirm-modal__button--primary {
+    border-color: transparent;
+    background: $master-brand-color;
+    color: $color-white;
+}
+
+.dm-page .conversation-confirm-modal__button--secondary {
+    background: $color-white;
+    color: $pathpal-black-color;
+}
+
+.dm-page .conversation-report-modal__title {
+    margin: 0;
+    font-size: $font-size-calendar-stat-value;
+    line-height: $spacing-29;
+}
+
+.dm-page .conversation-report-modal__text {
+    margin: $font-size-small 0 0;
+    font-size: $font-size-card-small;
+    line-height: $font-size-modal-title;
+    color: $pathpal-grey-color;
+}
+
+.dm-page .conversation-report-modal__label {
+    display: block;
+    margin-top: $spacing-24;
+    font-size: $font-size-card-small;
+    line-height: $spacing-30;
+}
+
+.dm-page .conversation-report-modal__textarea {
+    width: 100%;
+    margin-top: $spacing-7;
+    padding: $spacing-16 $font-size-progress-value;
+    border: 1px solid $grey-inactive-color;
+    border-radius: $font-size-card-small;
+    background: $color-white;
+    font-size: $font-size-card-small;
+    line-height: $font-size-progress-value;
+    resize: vertical;
+    outline: none;
+    box-shadow: $pathpal-select-shadow;
+}
+
+
+.dm-page .conversation-report-modal__textarea::placeholder {
+    color: $pathpal-grey-disabled-color;
+}
+
+.dm-page .conversation-report-modal__actions {
+    margin-top: $font-size-calendar-stat-value;
+    display: flex;
+    justify-content: flex-end;
+    gap: $font-size-card-small;
+}
+
+.dm-page .conversation-report-modal__button {
+    max-width: 134px;
+    width: 100%;
+    min-height: $spacing-56;
+    border-radius: $font-size-small;
+    border: 1px solid $grey-inactive-color;
+    font-size: $font-size-card-title;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.dm-page .conversation-report-modal__button--secondary {
+    background: $color-white;
+}
+
+.dm-page .sidebar-connection {
+    border-bottom: 0;
+}
+
+@media screen and (min-width: $bp-lg) {
+    .dm-page .conversation-stage__header-back {
+        display: none;
+    }
+
+    .dm-page .conversation-stage__header {
+        padding: $spacing-32 52px $spacing-27;
+    }
+
+    .dm-page .home__main-top {
+        display: none;
+    }
+
+    .dm-page .conversation-sidebar-panel__threads {
+        margin: 0 -25px;
+
+        .conversation-thread-item {
+            padding: 0 $spacing-25;
+        }
+    }
+
+    .dm-page .home__workshops-heading {
+        border-bottom: 1px solid $pathpal-border-color;
+        padding-bottom: $spacing-30;
+        margin-bottom: $spacing-30;
+    }
+}
+
+@include bp-max($bp-lg - 1) {
+    .dm-page {
+        height: 100%;
+
+        .home__sidebar {
+            display: block;
+
+            .sidebar-connection {
+
+                .sidebar-connection__link.sidebar-connection__link--active,
+                .sidebar-connection__title {
+                    display: none;
+                }
+
+                .sidebar-connection__item {
+
+                    &:nth-child(1),
+                    &:nth-child(2) {
+                        display: none;
+                    }
+                }
+            }
+        }
+
+        .community-sidebar__conversation-slot {
+            border-top: 0;
+            padding-top: 0;
+            margin-top: $spacing-13;
+        }
+
+        .conversation-sidebar-panel__search {
+            display: none;
+        }
+
+        .home__body {
+            flex-direction: column;
+            height: auto;
+        }
+
+        .home__main-top {
+            padding: $spacing-28 0 $spacing-27;
+            margin: 0 $spacing-20 $spacing-30;
+        }
+
+        .home__filter-btns {
+            padding: 0 $spacing-20;
+            margin-bottom: 0;
+        }
+
+        .dm-stage {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 10;
+            background: $color-white;
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .conversation-sidebar-panel__trigger {
+            display: flex;
+        }
+
+        .conversation-sidebar-panel__threads {
+            margin: 0 -20px;
+            max-height: unset;
+
+            .conversation-thread-item {
+                padding: 0 $spacing-20;
+            }
+        }
+
+        .conversation-stage__empty {
+            display: none;
+        }
+
+        .conversation-stage__header {
+            padding: $spacing-24 $spacing-20;
+            border-bottom: 0;
+        }
+
+        .conversation-stage__messages {
+            padding: $spacing-20 $spacing-20 $spacing-20 $spacing-15;
+        }
+
+        .conversation-message {
+            margin-bottom: $spacing-10;
+        }
+
+        .conversation-stage__composer {
+            padding: $spacing-20 $spacing-20 $spacing-30;
+        }
+    }
+
+    .conversation-chat-open {
+        overflow: hidden;
+
+        .dm-page {
+            .dm-stage {
+                transform: translateX(0);
+            }
+        }
+    }
+}
+
+@media screen and (min-width: $bp-xxl) {
+    .dm-page {
+        .conversation-message,
+        .conversation-stage__form {
+            max-width: 58.862vw;
+        }
+    }
+}

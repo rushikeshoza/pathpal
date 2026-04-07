@@ -1,0 +1,710 @@
+// Workshop / event card component
+// Card with image, Live tag, CTA button, title and author
+
+@use "../common/variable" as *;
+@use "../common/mixin" as *;
+
+.card {
+  width: 100%;
+  max-width: 230px;
+  background: $color-bg;
+
+  &__media {
+    position: relative;
+    aspect-ratio: 23 / 26;
+    border-radius: $spacing-8;
+    overflow: hidden;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    object-position: center;
+  }
+
+  &__badge {
+    position: absolute;
+    top: $spacing-20;
+    left: $spacing-20;
+  }
+
+  &__badge-dot {
+    width: $spacing-5;
+    height: $spacing-5;
+    border-radius: 50%;
+    background: $color-error;
+    flex-shrink: 0;
+  }
+
+  &__actions {
+    position: absolute;
+    bottom: $font-size-card-title;
+    left: $spacing-20;
+    display: flex;
+    align-items: center;
+    gap: $spacing-8;
+  }
+
+  &__tag-booked {
+    position: absolute;
+    bottom: $font-size-card-title;
+    right: $spacing-20;
+  }
+
+  &__body {
+    margin-top: $spacing-15;
+  }
+
+  &__title {
+    margin: 0 0 $spacing-3;
+    font-size: $font-size-small;
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+  }
+
+  &__author {
+    margin: 0;
+    font-size: $font-size-extra-small;
+    color: $pathpal-grey-color;
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    padding: $spacing-20 $spacing-20 $font-size-card-title;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  &__pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-8;
+  }
+
+  &__profile-info {
+    color: $color-bg;
+  }
+
+  &__profile-name {
+    margin: 0 0 $spacing-2;
+    font-size: $font-size-small;
+  }
+
+  &__profile-meta {
+    margin: 0;
+    font-size: $font-size-extra-small;
+  }
+
+  &__profile-actions {
+    margin-top: $font-size-card-title;
+    display: flex;
+    gap: $font-size-extra-small;
+  }
+
+  &__like-btn {
+    gap: $font-size-extra-small;
+  }
+
+  &__like-icon {
+    font-size: $font-size-small;
+  }
+
+  // BEM modifier: workshop card with overlay
+  &--type-2 {
+    .card__media {
+      border-radius: $font-size-card-title;
+    }
+
+    .card__overlay {
+      background: linear-gradient(
+        180deg,
+        rgba($color-black, 0) 47%,
+        rgba($color-black, 0.6) 99.98%
+      );
+    }
+  }
+
+  // BEM modifier: event card with gradient overlay
+  &--type-3 {
+    .card__title {
+      font-size: $font-size-body;
+      margin: 0;
+    }
+
+    .card__media {
+      aspect-ratio: 230 / 177;
+    }
+
+    .card__overlay {
+      padding: $font-size-card-title $spacing-20;
+      align-items: flex-start;
+      background: linear-gradient(
+        180deg,
+        rgba($color-black, 0) 21.2%,
+        rgba($color-black, 0.4) 99.42%
+      );
+    }
+  }
+
+  // BEM modifier: scheduled/compact card with thumb + content
+  &--type-4 {
+    max-width: 330px;
+    border-radius: $spacing-8;
+    border: 1px solid $grey-inactive-color;
+    background-color: $color-bg;
+    overflow: hidden;
+
+    .card__inner {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .card__thumb {
+      max-width: 110px;
+      position: relative;
+      aspect-ratio: 11 / 13;
+
+      .card__image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    .card__content {
+      flex: 1;
+      padding: $spacing-13;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card__status-row {
+      display: flex;
+      align-items: center;
+      gap: $spacing-5;
+      margin-bottom: $spacing-7;
+    }
+
+    .card__datetime {
+      margin: 0 0 $spacing-4;
+      font-size: $font-size-small;
+      color: $color-primary;
+    }
+
+    .card__time {
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .card__title {
+      font-size: $font-size-card-title;
+      line-height: 1.2;
+    }
+  }
+
+  // BEM modifier: empty state / recently viewed
+  &--type-5 {
+    width: 100%;
+    max-width: none;
+    border-radius: $spacing-8;
+    background-color: $pathpal-grey-bg-color;
+    padding: $spacing-22;
+  }
+
+  &__text {
+    margin: 0;
+  }
+
+  &--type-5 &__title {
+    margin: 0 0 $spacing-8;
+    font-size: $font-size-card-small;
+    color: $pathpal-grey-color;
+    line-height: $spacing-17;
+  }
+  &--type-5 &__subtitle {
+    font-size: $font-size-card-small;
+    line-height: $spacing-20;
+  }
+
+  &__subtitle {
+    margin: 0 0 $spacing-26;
+    font-size: $font-size-card-title;
+    color: $pathpal-grey-color;
+    font-weight: $font-weight-regular;
+  }
+
+  &__cta {
+    margin-top: 0;
+  }
+
+  // BEM modifier: session/affirmation card with header, avatar, CTA
+  &--type-6 {
+    max-width: 357px;
+    border-radius: $spacing-8;
+    overflow: hidden;
+    border: $spacing-2 solid $pathpal-grey-bg-color;
+  }
+
+  &__header {
+    position: relative;
+    min-height: 100px;
+    background-image: url("../../images/morning-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    border-radius: $spacing-8 $spacing-8 0 0;
+  }
+
+  &--type-6 &__badge {
+    left: auto;
+    right: $spacing-20;
+  }
+
+  &__avatar {
+    position: absolute;
+    left: $spacing-22;
+    bottom: -30px;
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    border: $spacing-3 solid $color-bg;
+    overflow: hidden;
+
+    .card__image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &--type-6 &__content {
+    padding: $spacing-42 $spacing-20 $spacing-25;
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $font-size-extra-small;
+    margin-bottom: $spacing-2;
+  }
+
+  &--type-6 &__title {
+    margin: 0;
+    font-size: $font-size-card-small;
+    line-height: 1.1;
+  }
+
+  &--type-6 &__time {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-4;
+    font-size: $font-size-extra-small;
+    color: $color-primary;
+    white-space: nowrap;
+  }
+
+  &__time-icon {
+    width: $spacing-13;
+    height: $spacing-13;
+    flex-shrink: 0;
+  }
+
+  &__description {
+    margin: 0 0 $font-size-card-title;
+    font-size: $font-size-small;
+  }
+
+  &--type-6 &__author {
+    margin: 0 0 $font-size-extra-small-2;
+    font-size: $font-size-small;
+    color: $pathpal-grey-color;
+  }
+
+  &.path-selection__card {
+    position: relative;
+    border-radius: $font-size-card-title;
+    &:before {
+      background-image: linear-gradient(184.99deg, rgba(87, 62, 255, 0) 32.77%, rgba(87, 62, 255, 0.499554) 57.13%, #573EFF 88.45%);
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border-radius: $font-size-card-title;
+    }
+    .card {
+      &__overlay {
+        z-index: 2;
+      }
+      &__title {
+        color: $color-white;
+        font-size: $font-size-progress-value;
+        line-height: $font-size-calendar-stat-value;
+        font-weight: $font-weight-regular;
+        margin-bottom: $spacing-23;
+      }
+      &__media {
+        aspect-ratio: 252 / 264;
+      }
+    }
+  }
+  &.card {
+    &--type-7 {
+      border: 1px solid $grey-inactive-color;
+      max-width: 100%;
+      background-color: $pathpal-sidebar-bg-color;
+      border-radius: $font-size-card-title;
+      padding: $spacing-21 $spacing-20;
+      .card__text {
+        margin-top: $spacing-38;
+      }
+    }
+    &--type-8 {
+      box-shadow: 0px 1px $spacing-3 0px rgba(0, 0, 0, .102);
+      border: 1px solid $grey-inactive-color;
+      border-radius: $font-size-small;
+      .card {
+        &__media {
+          border-radius: $font-size-small $font-size-small 0 0;
+          aspect-ratio: 7 / 4;
+        }
+        &__author {
+          font-size: $font-size-small;
+          line-height: $spacing-15;
+        }
+        &__slot {
+          font-size: $font-size-small;
+          color: $master-brand-color;
+        }
+        &__body {
+          margin-top: 0;
+          padding: $spacing-17;
+        }
+        &__title {
+          font-size: $font-size-card-small;
+          line-height: $font-size-progress-value;
+          margin: $spacing-8 0 $spacing-13;
+        }
+        &__actions-row {
+          margin-top: $spacing-17;
+          display: flex;
+          gap: $font-size-extra-small;
+          justify-content: space-between;
+          &-left {
+            display: flex;
+            gap: $font-size-extra-small;
+          }
+          .icon-check-mark {
+            font-size: $spacing-6;
+          }
+          .status-tag--clickable {
+            gap: $font-size-extra-small;
+            padding: $font-size-extra-small $font-size-extra-small-2;
+          }
+        }
+      }
+    }
+    &--type-9 {
+      .card {
+        &__media {
+          aspect-ratio: 6 / 7;
+        }
+        &__overlay {
+          justify-content: flex-end;
+          background: linear-gradient(180.15deg, rgba(0, 0, 0, 0) 4.39%, rgba(0, 0, 0, 0.1) 18.16%, rgba(0, 0, 0, 0.8) 99.87%);
+        }
+        &__pill-row {
+          margin-bottom: $spacing-13;
+          padding-right: $spacing-35;
+        }
+        &__profile-name {
+          font-size: $font-size-body;
+        }
+        &__profile-meta {
+          font-size: $font-size-body-small;
+        }
+        &__profile-desc {
+          font-size: $font-size-small;
+          margin: 0;
+        }
+        &__close-icon {
+          font-size: $spacing-28;
+          color: $color-white;
+          position: absolute;
+          top: $font-size-card-title;
+          right: $font-size-card-small;
+          cursor: pointer;
+          z-index: 2;
+        }
+      }
+    }
+    &--type-10 {
+      border: 1px solid $pathpal-grey-bg-color;
+      background-color: $pathpal-sidebar-bg-color;
+      max-width: unset;
+      border-radius: $font-size-small;
+      img {
+        border-radius: $font-size-small;
+      }
+      .card__body {
+        margin-top: 0;
+        flex: 1;
+      }
+      .card__title {
+        font-size: $font-size-card-title;
+        line-height: $font-size-modal-title;
+        margin: 0 0 $font-size-extra-small;
+        font-weight: $font-weight-semibold;
+      }
+      .card__description {
+        margin-bottom: 0;
+        p {
+          font-size: $font-size-card-small;
+          line-height: $font-size-modal-title;
+          &:not(:last-child) {
+            margin-bottom: $spacing-20;
+          }
+          &:last-child {
+            margin-bottom: 0;
+          }
+        }
+      }
+    }
+    &.resources-card {
+      &.card--type-3 {
+        .btn--white {
+          gap: $spacing-8;
+        }
+        .card__overlay {
+          justify-content: flex-end;
+        }
+        .card__media {
+          border-radius: $spacing-8;
+          aspect-ratio: 77 / 59;
+        }
+        .resources-card__meta {
+          margin: 0 0 $spacing-4;
+          font-size: $font-size-extra-small;
+          color: $color-primary;
+        }
+        .card__title {
+          font-size: $font-size-small;
+          line-height: $font-size-progress-value;
+          margin-top: $spacing-3;
+        }
+        .icon-forward-arrow {
+          font-size: $font-size-extra-small;
+        }
+        .icon-Download {
+          font-size: $font-size-extra-small-2;
+        }
+      }
+    }
+    &.card--type-11 {
+      .card__media {
+        aspect-ratio: 77 / 87;
+      }
+      .btn--secondary {
+        max-width: fit-content;
+      }
+      .card__meta {
+        font-size: $font-size-small;
+        line-height: $font-size-progress-value;
+        margin-bottom: $spacing-3;
+      }
+      .card__author {
+        line-height: $font-size-small;
+      }
+    }
+  }
+}
+
+@include bp-min($bp-lg) {
+  .card--type-5 {
+    padding: $spacing-34 $spacing-38 $spacing-37;
+    .card__subtitle {
+      line-height: $spacing-17;
+    }
+  }
+  .card--type-9 {
+     .card {
+      &__profile-name {
+        font-weight: $font-weight-semibold;
+      }
+      &__profile-meta {
+        font-weight: $font-weight-regular;
+        margin-bottom: $font-size-extra-small;
+      }
+    }
+  }
+  .card--type-10 {
+    padding: $spacing-30 $spacing-30 $spacing-29;
+    display: flex;
+    gap: $spacing-38;
+  }
+}
+
+.signup {
+  &__card {
+    border: 1.5px solid $grey-inactive-color;
+    display: flex;
+    align-items: center;
+    border-radius: $spacing-8;
+    padding: $spacing-22 $spacing-21;
+    text-align: left;
+    gap: $spacing-20;
+    box-shadow: 0 1px $spacing-3 rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: all 0.3s ease-out;
+    position: relative;
+    &:hover {
+      border-color: $pathpal-progress-fill;
+      background-color: rgba(87, 62, 255, 0.05);
+      .signup__card-desc,
+      .signup__card-title,
+      .icon-Workplace,
+      .icon-Individual {
+        color: $master-brand-color;
+      }
+      .icon-forward-arrow {
+        visibility: visible;
+        opacity: 1;
+      }
+    }
+    .icon-forward-arrow {
+      font-size: $font-size-card-title;
+      position: absolute;
+      top: $spacing-30;
+      right: $spacing-23;
+      visibility: hidden;
+      opacity: 0;
+      transition: all 0.3s ease-out;
+    }
+    &-desc {
+      margin: 0;
+      color: $pathpal-grey-color;
+      font-size: $font-size-card-small;
+    }
+    .icon-Individual,
+    .icon-Workplace {
+      font-size: $spacing-19;
+      color: $pathpal-black-color;
+    }
+    &-title {
+      font-size: $font-size-card-small;
+    }
+  }
+  &__login {
+    font-size: $font-size-card-small;
+    color: $pathpal-grey-color;
+    a {
+      color: $pathpal-black-color;
+    }
+  }
+  &__terms {
+    font-size: $font-size-small;
+    color: $pathpal-grey-color;
+    text-decoration: underline;
+    text-underline-offset: $spacing-2;
+  }
+  &__tagline {
+    font-size: $font-size-large;
+    color: $color-white;
+    padding: 0 $spacing-20;
+    text-align: center;
+    margin-top: -2.315vw;
+  }
+}
+
+@include bp-min($bp-md) {
+  .signup {
+    &__card {
+      padding: $padding-y-card1 $padding-x-card1;
+      &-title {
+        color: $pathpal-black-color;
+      }
+    }
+    .icon-forward-arrow {
+      top: 45px;
+    }
+    &__social {
+      display: flex;
+      align-items: center;
+      gap: $font-size-small;
+      justify-content: flex-end;
+      padding: $spacing-34 $spacing-39;
+      &-link {
+        color: $color-white;
+        i {
+          font-size: $spacing-19;
+          &.icon-youtube {
+            font-size: $font-size-progress-value;
+          }
+        }
+      }
+    }
+    &__illustration {
+      img {
+        max-width: 779px;
+        width: 100%;
+        margin: auto;
+      }
+    }
+    &__right {
+      &-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+    }
+  }
+}
+
+@include bp-min($bp-lg) {
+  .signup {
+    &__card {
+      gap: $column-gap-38;
+    }
+    .icon-forward-arrow {
+      top: 55px;
+    }
+  }
+}
+@include bp-max($bp-md - 1) {
+  .signup {
+    &__top {
+      &--mobile {
+        width: 100%;
+        background-color: $master-brand-color;
+        padding: $spacing-32 0 0;
+      }
+    }
+    &__logo {
+      display: flex;
+      justify-content: center;
+      margin-bottom: $font-size-progress-value;
+    }
+
+    &__illustration {
+      display: flex;
+      justify-content: center;
+      picture,
+      img {
+        width: 100%;
+      }
+    }
+  }
+  .card.card--type-9 {
+    .card__profile-meta {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+}

@@ -1,0 +1,164 @@
+@use "../common/variable" as *;
+@use "../common/mixin" as *;
+@use "../components/card" as card;
+
+.signup {
+    &__container {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    &__title {
+        font-size: $font-size-modal-title;
+        color: $master-brand-color;
+        margin-bottom: $spacing-9;
+    }
+    &__subtitle {
+        font-size: $font-size-card-small;
+        color: $pathpal-grey-color;
+        margin-bottom: $spacing-30;
+    }
+    &__card {
+        &--work {
+            margin-bottom: $spacing-15;
+        }
+    }
+    &__right {
+        background-color: $master-brand-color;
+        border-radius: $font-size-extra-small-2;
+    }
+}
+
+@include bp-min($bp-md) {
+    @include bp-max($bp-lg - 1) {
+      .signup {
+            &__container {
+                padding: $spacing-31 $font-size-calendar-stat-value;
+                position: relative;
+            }
+            &__logo {
+                position: absolute;
+                top: $spacing-31;
+                left: $font-size-calendar-stat-value;
+            }
+            &__left {
+                width: 100%;
+            }
+            &__right {
+                margin: $spacing-50 0;
+                order: -1;
+                width: 100%;
+            }
+        }
+    }
+}
+
+@include bp-min($bp-md) {
+    .signup {
+        &__top--mobile {
+            display: none;
+        }
+        &__login {
+            margin-top: $spacing-30;
+        }
+        &__social {
+            &--mobile {
+                display: none;
+            }
+        }
+    }
+}
+
+@include bp-min($bp-lg) {
+    .signup {
+        &__container {
+            padding: $spacing-31 $font-size-calendar-stat-value $spacing-31 $spacing-47;
+            min-height: 100vh;
+            column-gap: $spacing-40;
+            justify-content: space-between;
+        }
+        &__right {
+            border-radius: $font-size-extra-small-2;
+            width: 51.521vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        &__left {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        &__content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        &__terms-container,
+        &__content {
+            max-width: 28.042vw;
+            margin: 0 auto;
+            text-align: center;
+            width: 100%;
+        }
+        &__login {
+            margin-top: 54px;
+        }
+        &__logo {
+            margin-bottom: $spacing-20;
+            img {
+                max-width: $logo-width;
+            }
+        }
+    }
+}
+
+@include bp-max($bp-md - 1) {
+    .signup {
+        &__right {
+            display: none;
+            .signup__social {
+                display: none;
+            }
+        }
+        &__left {
+            width: 100%;
+            padding: 0 $spacing-20;
+            .signup__logo {
+                display: none;
+            }
+        }
+        &__login {
+            margin: 46px 0 36px;
+            text-align: center;
+        }
+        &__terms-container {
+            text-align: center;
+            margin-bottom: $font-size-card-small;
+        }
+        &__content {
+            margin-top: $spacing-40;
+        }
+        &__title,
+        &__subtitle {
+            text-align: center;
+        }
+        &__social {
+            &--mobile {
+                display: flex;
+                justify-content: center;
+                gap: $font-size-small;
+                margin-bottom: $spacing-23;
+                font-size: $spacing-19;
+            }
+        }
+        &__options {
+            .signup__card {
+                .icon-Individual,
+                .icon-Workplace {
+                    color: $master-brand-color;
+                }
+            }
+        }
+    }
+}

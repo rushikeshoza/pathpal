@@ -1,0 +1,33 @@
+@use "../common/variable" as *;
+
+.breadcrumbs {
+  .items {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: $spacing-7;
+    padding-left: 0;
+    .item {
+      display: inline-flex;
+      align-items: center;
+      gap: $spacing-9;
+      font-size: $font-size-card-small;
+      &:not(:last-child) {
+        &::after {
+          content: "\e91a";
+          font-family: "icomoon", sans-serif;
+          font-size: $spacing-6;
+          transform: rotate(-90deg);
+        }
+      }
+      a {
+        color: $pathpal-black-color;
+        display: inline-flex;
+        align-items: center;
+      }
+      .icon-Home {
+        font-size: $spacing-17;
+      }
+    }
+  }
+}

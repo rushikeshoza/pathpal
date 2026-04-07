@@ -1,0 +1,175 @@
+@use "../common/variable" as *;
+@use "../common/mixin" as *;
+@use "../components/btn.scss";
+@use "../components/card.scss";
+
+.kyc {
+    &--path-selection {
+        flex-wrap: nowrap;
+        .path {
+            &-selection {
+                &__cards-wrap {
+                    position: relative;
+                }
+                &__cards {
+                    display: flex;
+                    gap: $spacing-20;
+                }
+                &__scrollbar {
+                    display: none;
+                }
+                &__description {
+                    margin-bottom: 54px;
+                    font-size: $font-size-card-small;
+                    color: $pathpal-grey-color;
+                }
+                &__title {
+                    font-size: $font-size-modal-title;
+                    margin-bottom: $spacing-5;
+                }
+                &__card {
+                    max-width: unset;
+                    min-width: 251px;
+                }
+            }
+        }
+        .card {
+            &--type-7 {
+                margin-top: $spacing-20;
+            }
+            &__text {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: $font-size-extra-small;
+            }
+            &__title {
+                font-size: $font-size-progress-value;
+                color: $master-brand-color;
+                margin-bottom: 0;
+                font-weight: $font-weight-regular;
+            }
+            .btn.card__cta {
+                min-width: fit-content;
+            }
+        }
+    }
+}
+
+@include bp-min($bp-xxl) {
+    .kyc {
+        &--path-selection {
+            .kyc {
+                &__form {
+                    .path {
+                        &-selection {
+                            max-width: 34.656vw;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@include bp-min($bp-lg) {
+    .kyc {
+        &--path-selection {
+            .path-selection {
+                max-width: $container-width-path-selection;
+                margin: 0 auto;
+            }
+        }
+    }
+}
+
+@include bp-max($bp-md - 1) {
+    .kyc {
+        &--path-selection {
+            .path-selection {
+                &__cards {
+                    flex-wrap: nowrap;
+                    overflow-x: auto;
+                    overflow-y: hidden;
+                    scroll-snap-type: x mandatory;
+                    scroll-behavior: smooth;
+                    -webkit-overflow-scrolling: touch;
+                    padding-bottom: $font-size-extra-small;
+                    cursor: grab;
+                    user-select: none;
+                    -webkit-user-select: none;
+
+                    &:active {
+                        cursor: grabbing;
+                    }
+
+                    &.is-dragging {
+                        scroll-snap-type: none;
+                        scroll-behavior: auto;
+                    }
+
+                    &::-webkit-scrollbar {
+                        height: 0;
+                        display: none;
+                    }
+                    scrollbar-width: none;
+                }
+                &__card {
+                    scroll-snap-align: start;
+                }
+                &__scrollbar {
+                    width: 57%;
+                    margin: $font-size-small auto $spacing-36;
+                    padding: 0 $spacing-4;
+                }
+                &__scrollbar-track {
+                    position: relative;
+                    height: 1.5px;
+                    background: $grey-inactive-color;
+                    border-radius: 1px;
+                    cursor: pointer;
+                }
+                &__scrollbar-thumb {
+                    position: absolute;
+                    left: 0;
+                    top: 0;
+                    height: 100%;
+                    min-width: $spacing-20;
+                    background: $color-primary;
+                    border-radius: 1px;
+                    pointer-events: none;
+                }
+            }
+            .alert {
+                margin-bottom: $spacing-20;
+            }
+        }
+    }
+}
+
+@include bp-max($bp-lg - 1) {
+    .kyc {
+        &--path-selection {
+            display: block;
+            .kyc {
+                &__sidebar {
+                    display: none;
+                }
+                &__form {
+                    .kyc {
+                        &__logo {
+                            display: block;
+                            margin-bottom: $spacing-50;
+                        }
+                    }
+                }
+            }
+            .card {
+                &__text {
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+            }
+        }
+    }
+}

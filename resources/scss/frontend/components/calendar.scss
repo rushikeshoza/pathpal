@@ -1,0 +1,108 @@
+@use "../common/variable" as *;
+
+.calendar {
+  background: $color-bg;
+  border-radius: $spacing-8;
+  padding: $spacing-20;
+  border: 1px solid $grey-inactive-color;
+  max-width: 450px;
+
+  &--in-dropdown {
+    box-shadow: 0 $spacing-8 $font-size-calendar-stat-value $color-shadow-light;
+  }
+}
+
+.calendar__header {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin-bottom: $spacing-20;
+}
+
+.calendar__title {
+  font-size: $font-size-card-title;
+  margin: 0;
+}
+
+.calendar__nav-btn {
+  background: none;
+  border: none;
+  font-size: $font-size-small;
+  cursor: pointer;
+  color: $pathpal-grey-disabled-color;
+  padding: 0;
+
+  &:hover {
+    color: $color-text;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-focus;
+    outline-offset: 2px;
+  }
+}
+
+.calendar__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  font-size: $font-size-card-small;
+  margin-bottom: $font-size-extra-small;
+  text-align: center;
+}
+
+.calendar__days {
+  display: grid;
+  grid-template-columns: repeat(7, 26px);
+  gap: $font-size-card-title;
+}
+
+.calendar__day {
+  position: relative;
+  text-align: center;
+  padding: $spacing-3 0;
+  border-radius: $spacing-8;
+  cursor: pointer;
+  font-size: $font-size-card-small;
+  line-height: $font-size-progress-value;
+
+  &--inactive {
+    color: $grey-inactive-color;
+  }
+
+  &--active {
+    background: $color-primary;
+    color: $color-bg;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: $spacing-5;
+      height: $spacing-5;
+      background: $pathpal-black-color;
+      border-radius: 50%;
+    }
+  }
+}
+
+.calendar__stats {
+  margin-top: $font-size-card-title;
+  display: flex;
+  justify-content: space-between;
+  padding: $spacing-9 $spacing-15;
+  border-radius: $font-size-small;
+  background: linear-gradient(135deg, $color-primary, $pathpal-calendar-gradient-end);
+  color: $color-bg;
+}
+
+.calendar__stat-value {
+  margin: 0 0 2px;
+  font-size: $font-size-calendar-stat-value;
+}
+
+.calendar__stat-label {
+  margin: 0;
+  font-size: $font-size-calendar-stat-label;
+}

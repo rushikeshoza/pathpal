@@ -1,0 +1,223 @@
+@use "../common/variable" as *;
+@use "../common/mixin" as *;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 10px;
+  border-radius: 8px;
+  border: none;
+  font-family: $font-family-base;
+  font-size: $btn-size;
+  font-weight: $font-weight-medium;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  background-color: transparent;
+  color: $color-text;
+  min-height: 38px;
+  @include transition(background-color);
+  @include focus-visible-outline;
+
+  &:disabled,
+  &.is-disabled {
+    cursor: not-allowed;
+  }
+
+  &--primary {
+    min-height: 56px;
+    background-color: $color-primary;
+    color: $color-bg;
+
+    &:hover:not(:disabled):not(.is-disabled) {
+      background-color: $color-primary-hover;
+    }
+
+    &:disabled,
+    &.is-disabled {
+      background-color: $grey-inactive-color;
+      color: $pathpal-grey-disabled-color;
+    }
+  }
+
+  &--secondary {
+    background-color: $color-primary;
+    color: $color-bg;
+
+    &:hover:not(:disabled):not(.is-disabled) {
+      background-color: $color-primary-hover;
+    }
+
+    &:disabled,
+    &.is-disabled {
+      background-color: $grey-inactive-color;
+      color: $pathpal-grey-disabled-color;
+    }
+  }
+
+  &--secondary-greyoutline {
+    min-height: 56px;
+    background-color: transparent;
+    color: $pathpal-black-color;
+    border: 1.5px solid $grey-inactive-color;
+    padding: $spacing-9;
+
+    &:hover:not(:disabled):not(.is-disabled) {
+      color: $color-primary-hover;
+      border-color: $color-primary-hover;
+      background-color: rgba($color-primary, 0.05);
+    }
+
+    &:disabled,
+    &.is-disabled {
+      border-color: $pathpal-grey-disabled-color;
+      color: $pathpal-grey-disabled-color;
+    }
+  }
+
+  &--secondary-outline {
+    background-color: transparent;
+    color: $color-primary;
+    border: 1.5px solid $color-primary;
+    padding: $spacing-9;
+
+    &:hover:not(:disabled):not(.is-disabled) {
+      color: $color-primary-hover;
+      border-color: $color-primary-hover;
+      background-color: rgba($color-primary, 0.05);
+    }
+
+    &:disabled,
+    &.is-disabled {
+      border-color: $pathpal-grey-disabled-color;
+      color: $pathpal-grey-disabled-color;
+    }
+  }
+
+  &--white {
+    background-color: transparent;
+    color: $color-bg;
+    border: 1.5px solid $color-bg;
+    padding: 10px;
+
+    &:hover:not(:disabled):not(.is-disabled) {
+      background-color: rgba($color-white, 0.08);
+    }
+
+    &:disabled,
+    &.is-disabled {
+      border-color: $grey-inactive-color;
+      color: $grey-inactive-color;
+      background-color: transparent;
+    }
+  }
+
+  &--xs {
+    min-height: 30px;
+    font-size: $font-size-small;
+    padding: 6px 8px;
+  }
+  &--full {
+    width: 100%;
+    padding: 19px 10px;
+    line-height: 1.29;
+  }
+  &--back {
+    border: 1px solid $grey-inactive-color;
+    background-color: $pathpal-grey-bg-color;
+    color: $pathpal-grey-color;
+    border-radius: 30px;
+    padding: 9px 10px;
+    gap: 8px;
+    min-height: auto;
+    font-size: $font-size-extra-small-2;
+    width: fit-content;
+    i {
+      font-size: $font-size-small;
+    }
+    &:hover {
+      background-color: $grey-inactive-color;
+      color: $pathpal-grey-color;
+      border-color: $pathpal-progress-wrapper-bg;
+    }
+  }
+  &--connection {
+    background-color: $pathpal-grey-bg-color;
+    border-radius: $spacing-30;
+    padding: $spacing-13 $spacing-20;
+    font-size: $font-size-small;
+    &.active {
+      background-color: $master-brand-color;
+      color: $color-white;
+    }
+  }
+  &--icon {
+    gap: $font-size-extra-small;
+    i {
+      font-size: $font-size-extra-small;
+    }
+  }
+  &--light {
+    background-color: transparent;
+    border: 1px solid $grey-inactive-color;
+    color: $pathpal-black-color;
+    &:hover:not(:disabled):not(.is-disabled) {
+      background-color: $pathpal-sidebar-bg-color;
+    }
+    &:disabled,
+    &.is-disabled {
+      border-color: $grey-inactive-color;
+      color: $grey-inactive-color;
+      background-color: $grey-inactive-color;
+    }
+  }
+  &--skip {
+    border: 1px solid $grey-inactive-color;
+    background-color: $pathpal-grey-bg-color;
+    color: $pathpal-grey-color;
+    border-radius: $spacing-30;
+    padding: $spacing-9 $font-size-extra-small;
+    gap: $spacing-8;
+    min-height: auto;
+    font-size: $font-size-small;
+    width: fit-content;
+    &:hover {
+      background-color: $grey-inactive-color;
+      color: $pathpal-grey-color;
+      border-color: $pathpal-progress-wrapper-bg;
+    }
+    i {
+      font-size: $font-size-extra-small;
+    }
+  }
+  &--transparent {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    color: $pathpal-black-color;
+    &:hover:not(:disabled):not(.is-disabled) {
+      background-color: transparent;
+    }
+  }
+  &--disabled {
+    background-color: $grey-inactive-color;
+    color: $color-white;
+    font-size: $font-size-extra-small-2;
+    border: 1px solid $grey-inactive-color;
+    padding: $spacing-7 $font-size-extra-small-2;
+    line-height: $font-size-progress-value;
+    min-height: auto;
+  }
+}
+
+@include bp-min($bp-md) {
+  .btn {
+    &--back {
+      margin-bottom: 20px;
+      &.mt-26 {
+        margin-top: 26px;
+      }
+    }
+  }
+}

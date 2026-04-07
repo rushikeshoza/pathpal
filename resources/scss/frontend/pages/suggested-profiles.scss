@@ -1,0 +1,135 @@
+@use "../common/variable" as *;
+@use "../common/mixin" as *;
+@use "../components/alert" as *;
+@use "../components/modal";
+
+
+.home {
+  &__workshops-heading-content {
+    display: flex;
+    justify-content: space-between;
+    gap: $spacing-8;
+    align-items: center;
+  }
+} 
+.suggested-profiles {
+  .sidebar-connection {
+    padding-bottom: $spacing-39;
+  }
+  .home__filter-btn {
+    text-align: center;
+  }
+  &__scroll {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-15;
+    position: relative;
+    .alert {
+      position: absolute;
+      top: -98px;
+      left: 0;
+      width: 100%;
+      z-index: 1;
+      max-width: 600px;
+    }
+    .card {
+      &--type-9 {
+        width: 100%;
+        max-width: unset;
+      }
+    }
+  }
+}
+
+@include bp-max($bp-lg - 1) {
+  .home__workshops-heading-content {
+    .home__filter-btn {
+      display: none;
+    }
+  }
+  .suggested-profiles {
+    .btn {
+      &.btn--light {
+        width: 100%;
+        margin: 0;
+        text-align: center;
+      }
+    }
+    .card {
+      &__profile-desc {
+        display: none;
+      }
+      &__like-btn {
+        min-width: $spacing-40;
+        font-size: 0;
+        gap: 0;
+      }
+      .card__overlay {
+        padding: $font-size-card-title $font-size-card-small $font-size-small;
+        justify-content: space-between;
+      }
+      &__profile-actions {
+        margin-top: $font-size-small;
+        .btn--white {
+          font-size: $font-size-small;
+        }
+      }
+      .card__close-icon {
+        font-size: $spacing-20;
+      }
+    }
+  }
+}
+
+@include bp-min($bp-small) {
+  .suggested-profiles {
+    &__scroll {
+      .card {
+        &--type-9 {
+          width: calc((100% - $spacing-15) / 2);
+        }
+      }
+    }
+  }
+}
+
+@include bp-min($bp-md) {
+  .suggested-profiles {
+    &__scroll {
+      .alert {
+        top: -63px;
+      }
+      .card {
+        &__media {
+          border-radius: $font-size-small;
+        }
+      }
+    }
+  }
+}
+
+@include bp-min($bp-lg) {
+  .suggested-profiles {
+    &__scroll {
+      max-width: 62.169vw;
+    }
+    .btn {
+      &.btn--light {
+        width: 25vw;
+        margin: $spacing-50 auto 0;
+      }
+    }
+  }
+}
+
+@include bp-min($bp-xxl) {
+  .suggested-profiles {
+    &__scroll {
+      .card {
+        &--type-9 {
+          width: calc((100% - $spacing-40) / 3);
+        }
+      }
+    }
+  }
+}

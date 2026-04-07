@@ -1,0 +1,100 @@
+.calendar {
+  max-width: 100%;
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  border: 1px solid #eaeaeb;
+  max-width: 450px;
+}
+.calendar--in-dropdown {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.calendar__header {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.calendar__title {
+  font-size: clamp(16px, calc(16px + 0 * (100vw - 375px) / 1137), 16px);
+  margin: 0;
+}
+
+.calendar__nav-btn {
+  background: none;
+  border: none;
+  font-size: clamp(12px, calc(12px + 0 * (100vw - 375px) / 1137), 12px);
+  cursor: pointer;
+  color: #96989a;
+  padding: 0;
+}
+.calendar__nav-btn:hover {
+  color: #2f3239;
+}
+.calendar__nav-btn:focus-visible {
+  outline: 2px solid #00a3ff;
+  outline-offset: 2px;
+}
+
+.calendar__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  font-size: clamp(14px, calc(14px + 0 * (100vw - 375px) / 1137), 14px);
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.calendar__days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.calendar__day {
+  position: relative;
+  text-align: center;
+  padding: 8px 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.calendar__day--inactive {
+  color: #eaeaeb;
+}
+.calendar__day--active {
+  background: #573eff;
+  color: #fff;
+}
+.calendar__day--active::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.calendar__stats {
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 15px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #573eff, #4834d4);
+  color: #fff;
+}
+
+.calendar__stat-value {
+  margin: 0 0 2px;
+  font-size: clamp(24px, calc(24px + 0 * (100vw - 375px) / 1137), 24px);
+}
+
+.calendar__stat-label {
+  margin: 0;
+  font-size: clamp(10px, calc(10px + 0 * (100vw - 375px) / 1137), 10px);
+}/*# sourceMappingURL=calendar.css.map */

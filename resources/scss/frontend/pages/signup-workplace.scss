@@ -1,0 +1,125 @@
+@use "../common/variable" as *;
+@use "../common/mixin" as *;
+@use "../components/forms.scss";
+@use "../components/btn.scss";
+@use "../components/alert.scss";
+
+.signup {
+    &--workplace {
+        .signup {
+            &__anonymous {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: $spacing-5;
+                margin-bottom: $spacing-23;
+                &-text {
+                    font-size: $font-size-card-small;
+                    color: $pathpal-grey-color;
+                }
+            }
+        }
+        .login {
+            &__title {
+                margin-bottom: $spacing-9;
+            }
+            &__description {
+                margin-bottom: 0;
+                font-size: $font-size-card-small;
+                color: $pathpal-grey-color;
+            }
+            &__form {
+                margin-top: $spacing-40;
+            }
+            &__google-link {
+                display: flex;
+                align-items: center;
+                gap: $font-size-small;
+                justify-content: center;
+                span {
+                    font-size: $font-size-card-small;
+                    color: $pathpal-black-color;
+                }
+            }
+            &__divider {
+                display: flex;
+                align-items: center;
+                text-align: center;
+                margin: $spacing-20 0;
+            }
+            &__divider-text {
+                display: flex;
+                align-items: center;
+                width: 100%;
+                color: $pathpal-black-color;
+                font-size: $font-size-small;
+                &::before,
+                &::after {
+                  content: "";
+                  flex: 1;
+                  height: .5px;
+                  background: $grey-inactive-color;
+                }
+            
+                &::before {
+                  margin-right: $font-size-small;
+                }
+            
+                &::after {
+                  margin-left: $font-size-small;
+                }
+            }
+        }
+        .google-login {
+            border: 1px solid $grey-inactive-color;
+            border-radius: $spacing-8;
+            padding: $font-size-progress-value $spacing-20 $spacing-19;
+            margin-top: $spacing-40;
+        }
+    }
+    &--individual {
+        .login {
+            &__form {
+                margin-top: 0;
+            }
+        }
+    }
+}
+
+
+@include bp-min($bp-md) {
+    .signup {
+        &--workplace {
+            .signup {
+                &__logo {
+                    margin-bottom: 41px;
+                }
+            }
+        }
+    }
+}
+
+@include bp-max($bp-md - 1) {
+    .signup {
+        &--workplace {
+            padding: $spacing-32 0 0;
+            .signup {
+                &__logo {
+                    display: block;
+                    margin-bottom: $spacing-20;
+                }
+            }
+            .login {
+                &__title {
+                    text-align: center;
+                }
+                &__description {
+                    text-align: center;
+                }
+                &__content {
+                    margin: $spacing-44 0;
+                }
+            }
+        }
+    }
+}

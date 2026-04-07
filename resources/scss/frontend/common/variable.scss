@@ -1,0 +1,485 @@
+@use "sass:string";
+
+$font-family-base:
+  "Inter",
+  -apple-system,
+  BlinkMacSystemFont,
+  "Segoe UI",
+  Roboto,
+  Oxygen-Sans,
+  Ubuntu,
+  Cantarell,
+  "Helvetica Neue",
+  sans-serif;
+
+$vp-min: 375px;
+$vp-max: 1512px;
+$vp-diff: 1137;
+
+$font-size-h1: clamp(
+  22px,
+  string.unquote("calc(22px + 2 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  24px
+);
+
+$font-size-h2: clamp(
+  18px,
+  string.unquote("calc(18px + 4 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  22px
+);
+
+$font-size-h3: clamp(
+  15px,
+  string.unquote("calc(15px + 3 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  18px
+);
+
+$font-size-body: clamp(
+  12px,
+  string.unquote("calc(12px + 2 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  14px
+);
+
+$font-size-form: clamp(
+  12px,
+  string.unquote("calc(12px + 2 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  14px
+);
+
+$font-size-cta: clamp(
+  12px,
+  string.unquote("calc(12px + 2 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  14px
+);
+
+$font-size-small: clamp(
+  12px,
+  string.unquote("calc(12px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  12px
+);
+$font-size-extra-small: clamp(
+  10px,
+  string.unquote("calc(10px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  10px
+);
+$font-size-card-title: clamp(
+  16px,
+  string.unquote("calc(16px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  16px
+);
+$font-size-card-small: clamp(
+  14px,
+  string.unquote("calc(14px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  14px
+);
+$font-size-progress-value: clamp(
+  18px,
+  string.unquote("calc(18px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  18px
+);
+$font-size-calendar-stat-value: clamp(
+  24px,
+  string.unquote("calc(24px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  24px
+);
+$font-size-calendar-stat-label: clamp(
+  10px,
+  string.unquote("calc(10px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  10px
+);
+$font-size-modal-title: clamp(
+  22px,
+  string.unquote("calc(22px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  22px
+);
+$font-size-large: clamp(
+  22px,
+  string.unquote("calc(22px + 10 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  32px
+);
+$font-size-heading: clamp(
+  26px,
+  string.unquote("calc(26px + 6 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  32px
+);
+$font-size-extra-small-2: clamp(
+  11px,
+  string.unquote("calc(11px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  11px
+);
+$font-size-likes-title: clamp(
+  14px,
+  string.unquote("calc(14px + 2 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  16px
+);
+$font-size-body-small: clamp(
+  10px,
+  string.unquote("calc(10px + 4 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  14px
+);
+$font-size-likes-subtitle: clamp(
+  12px,
+  string.unquote("calc(12px + 4 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  16px
+);
+$inner-container-width: clamp(
+  424px,
+  string.unquote("calc(424px + 114 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  538px
+);
+$sidebar-width: clamp(
+  360px,
+  string.unquote("calc(360px + 97 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  457px
+);
+$card-width: clamp(
+  230px,
+  string.unquote("calc(230px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  230px
+);
+$container-width-path-selection: clamp(
+  524px,
+  string.unquote("calc(524px + 141 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  665px
+);
+$container-width-connection-profile: clamp(
+  586px,
+  string.unquote("calc(586px + 156 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  742px
+);
+$btn-width-connection-profile: clamp(
+  138px,
+  string.unquote("calc(138px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  138px
+);
+$spacing-8: clamp(
+  8px,
+  string.unquote("calc(8px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  8px
+);
+$spacing-10: clamp(
+  10px,
+  string.unquote("calc(10px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  10px
+);
+$spacing-6: clamp(
+  6px,
+  string.unquote("calc(6px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  6px
+);
+$spacing-5: clamp(
+  5px,
+  string.unquote("calc(5px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  5px
+);
+$spacing-7: clamp(
+  7px,
+  string.unquote("calc(7px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  7px
+);
+$spacing-5: clamp(
+  5px,
+  string.unquote("calc(5px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  5px
+);
+  $spacing-4: clamp(
+    4px,
+    string.unquote("calc(4px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+    4px
+  );
+  $spacing-3: clamp(
+    3px,
+    string.unquote("calc(3px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+    3px
+  );
+  $spacing-2: clamp(
+    2px,
+    string.unquote("calc(2px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+    2px
+  );
+$spacing-9: clamp(
+  9px,
+  string.unquote("calc(9px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  9px
+);
+$spacing-13: clamp(
+  13px,
+  string.unquote("calc(13px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  13px
+);
+$spacing-15: clamp(
+  15px,
+  string.unquote("calc(15px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  15px
+);
+$spacing-16: clamp(
+  16px,
+  string.unquote("calc(16px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  16px
+);
+$spacing-17: clamp(
+  17px,
+  string.unquote("calc(17px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  17px
+);
+$spacing-20: clamp(
+  20px,
+  string.unquote("calc(20px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  20px
+);
+$spacing-21: clamp(
+  21px,
+  string.unquote("calc(21px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  21px
+);
+$spacing-22: clamp(
+  22px,
+  string.unquote("calc(22px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  22px
+);
+$spacing-23: clamp(
+  23px,
+  string.unquote("calc(23px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  23px
+);
+$spacing-27: clamp(
+  27px,
+  string.unquote("calc(27px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  27px
+);
+$spacing-28: clamp(
+  28px,
+  string.unquote("calc(28px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  28px
+);
+$spacing-37: clamp(
+  37px,
+  string.unquote("calc(37px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  37px
+);
+$spacing-38: clamp(
+  38px,
+  string.unquote("calc(38px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  38px
+);
+$spacing-39: clamp(
+  39px,
+  string.unquote("calc(39px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  39px
+);
+$spacing-30: clamp(
+  30px,
+  string.unquote("calc(30px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  30px
+);
+$spacing-31: clamp(
+  31px,
+  string.unquote("calc(31px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  31px
+);
+$spacing-32: clamp(
+  32px,
+  string.unquote("calc(32px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  32px
+);
+$spacing-34: clamp(
+  34px,
+  string.unquote("calc(34px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  34px
+);
+$spacing-35: clamp(
+  34px,
+  string.unquote("calc(34px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  34px
+);
+$spacing-36: clamp(
+  36px,
+  string.unquote("calc(36px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  36px
+);
+$spacing-25: clamp(
+  25px,
+  string.unquote("calc(25px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  25px
+);
+$spacing-24: clamp(
+  24px,
+  string.unquote("calc(24px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  24px
+);
+$spacing-26: clamp(
+  26px,
+  string.unquote("calc(26px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  26px
+);
+$spacing-29: clamp(
+  29px,
+  string.unquote("calc(29px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  29px
+);
+$spacing-19: clamp(
+  19px,
+  string.unquote("calc(19px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  19px
+);
+
+$spacing-40: clamp(
+  40px,
+  string.unquote("calc(40px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  40px
+);
+$spacing-42: clamp(
+  42px,
+  string.unquote("calc(42px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  42px
+);
+$spacing-44: clamp(
+  44px,
+  string.unquote("calc(44px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  44px
+);
+$spacing-47: clamp(
+  47px,
+  string.unquote("calc(47px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  47px
+);
+$spacing-50: clamp(
+  50px,
+  string.unquote("calc(50px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  50px
+);
+$spacing-55: clamp(
+  55px,
+  string.unquote("calc(55px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  55px
+);
+$spacing-56: clamp(
+  56px,
+  string.unquote("calc(56px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  56px
+);
+$spacing-57: clamp(
+  57px,
+  string.unquote("calc(57px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  57px
+);
+$spacing-64: clamp(
+  64px,
+  string.unquote("calc(64px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  64px
+);
+$spacing-75: clamp(
+  30px,
+  string.unquote("calc(30px + 45 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  75px
+);
+$column-gap-38: clamp(
+  24px,
+  string.unquote("calc(24px + 14 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  38px
+);
+$logo-width: clamp(
+  120px,
+  string.unquote("calc(120px + 0 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  120px
+);
+$padding-y-card1: clamp(
+  30px,
+  string.unquote("calc(30px + 11.5 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  41.5px
+);
+$padding-x-card1: clamp(
+  20px,
+  string.unquote("calc(20px + 10 * (100vw - #{$vp-min}) / #{$vp-diff})"),
+  30px
+);
+
+$line-height-body: 1.42857;
+$line-height-body-sm: 1.5;
+
+$font-weight-medium: 500;
+$font-weight-regular: 400;
+$font-weight-black: 900;
+$font-weight-semibold: 600;
+
+$btn-size: 14px;
+
+$space-fluid-unit: 1vw;
+$vw-container-padding-min: 4.267vw;
+$vw-container-padding-mid: 4vw;
+$vw-container-padding-max: 1.667vw;
+$container-padding-inline: clamp(
+  #{$vw-container-padding-min},
+  #{$vw-container-padding-mid},
+  #{$vw-container-padding-max}
+);
+
+$vw-section-gap-min: 6.4vw;
+$vw-section-gap-mid: 5vw;
+$vw-section-gap-max: 3.333vw;
+$section-gap: clamp(
+  #{$vw-section-gap-min},
+  #{$vw-section-gap-mid},
+  #{$vw-section-gap-max}
+);
+
+$outline-width-vw: 0.533vw;
+$outline-offset-vw: 0.533vw;
+
+$master-brand-color: #573eff;
+$color-black: #000;
+$color-white: #fff;
+$pathpal-black-color: #2f3239;
+$color-text: $pathpal-black-color;
+$color-text-muted: #616161;
+$color-bg: $color-white;
+$color-primary: $master-brand-color;
+$color-primary-hover: #1d00dd;
+$color-active: #15e74a;
+$color-error: #ff453a;
+$color-focus: #00a3ff;
+$grey-inactive-color: #eaeaeb;
+$pathpal-grey-bg-color: #f4f6f8;
+$pathpal-green-bg-color: #ceffda;
+$pathpal-green-color: #30d158;
+$pathpal-green-booked-bg: rgba(21, 231, 74, 0.1);
+$pathpal-green-booked-color: rgba(11, 203, 60, 1);
+$pathpal-green-booked-border: rgba(21, 231, 74, 0.3);
+$pathpal-blue-bg-color: #f3f1ff;
+$pathpal-progress-fill: #573eff;
+$pathpal-progress-track: #ddd8ff;
+$pathpal-grey-color: #777b85;
+$pathpal-grey-disabled-color: #96989a;
+$pathpal-border-color: #e3e3e3;
+$pathpal-sidebar-bg-color: #fcfcfc;
+$pathpal-modal-overlay-bg: rgba(208, 208, 208, 0.6);
+$pathpal-modal-close-bg: rgba(255, 255, 255, 0.9);
+$pathpal-modal-close-color: #292d32;
+$pathpal-affirmation-select-border: #e0e0e0;
+$pathpal-affirmation-dropdown-separator: #f0f0f0;
+$pathpal-affirmation-option-alt-bg: #f7f7f7;
+$pathpal-affirmation-live-bg: #f0f0f0;
+$pathpal-affirmation-live-text: #666666;
+$pathpal-select-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+$pathpal-error-color: #ffeceb;
+$pathpal-warning-bg-color: #fff8e6;
+$pathpal-warning-color: #ffc107;
+$pathpal-discount-bg-color: #e8eef3;
+$pathpal-progress-wrapper-bg: #cecece;
+$pathpal-pill-color: #b7b7b7;
+$pathpal-badge-color: #a193fd;
+$pathpal-success-color: #3EBF8F;
+$pathpal-dm-text-color: #2C3134;
+$pathpal-bio-close-color: #8C8C8C;
+
+// Shadows & gradients (derived from colors)
+$color-shadow-light: rgba($color-black, 0.08);
+$pathpal-calendar-gradient-end: #4834d4;
+$bp-small: 393px;
+$bp-xs: 375px;
+$bp-sm: 576px;
+$bp-md: 768px;
+$bp-lg: 1025px;
+$bp-xl: 1200px;
+$bp-xxl: 1441px;
+$bp-xxxl: 1601px;

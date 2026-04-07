@@ -1,0 +1,115 @@
+@use "../common/variable" as *;
+@use "../common/mixin" as *;
+
+.workshop-review-overlay {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-20;
+  background-color: rgba(208, 208, 208, 0.6);
+}
+
+.workshop-review-overlay--signup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+
+  &.is-open {
+    display: flex;
+  }
+}
+
+.workshop-review-modal__close {
+  font-size: $spacing-20;
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: $spacing-15;
+  cursor: pointer;
+}
+
+.workshop-review-modal {
+  width: 100%;
+  max-width: 489px;
+  background-color: $color-bg;
+  border-radius: $font-size-small;
+  box-shadow: 0px 1px 3px 0px rgba(0, 0, 0, 0.102);
+
+  &__body {
+    padding: $spacing-36 $spacing-20 $spacing-30;
+    text-align: center;
+
+    >* {
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+
+  &__buttons {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-10;
+    margin-top: $spacing-20;
+
+    button {
+      display: flex;
+      align-items: center;
+      gap: $spacing-8;
+
+      img {
+        width: $font-size-calendar-stat-value;
+        height: $font-size-calendar-stat-value;
+      }
+    }
+  }
+  &.logout-modal {
+    .workshop-review-modal__buttons {
+      flex-direction: row;
+      gap: $spacing-15;
+    }
+    #logoutForm,
+    .btn--primary.btn--light {
+      width: calc((100% - $spacing-15) / 2);
+    }
+  }
+}
+
+.workshop-review-overlay--signup.alert-modal {
+  div#customAlertButtons {
+    display: flex;
+    flex-wrap: nowrap;
+    flex-direction: row;
+    justify-content: center;
+    margin-top: $spacing-30;
+
+    button {
+      max-width: 160px;
+    }
+  }
+}
+
+@include bp-min($bp-lg) {
+  .workshop-review-modal {
+    max-width: 40vw;
+  }
+}
+
+@include bp-min($bp-xxl) {
+  .workshop-review-modal {
+    max-width: 32.341vw;
+
+    &__body {
+
+      .workshop-review-modal__title,
+      .workshop-review-modal__subtitle,
+      .workshop-review-modal__enjoy {
+        max-width: 23.148vw;
+      }
+    }
+  }
+}
+
+.workshop-review-modal__buttons button.is-hidden {
+  display: none;
+}

@@ -1,0 +1,158 @@
+@use "../common/variable" as *;
+@use "../common/mixin" as *;
+
+.home__main {
+    &--workshops-details {
+        .session-card {
+            max-width: 100%;
+            margin: $spacing-31 0;
+            &__content {
+                margin: $spacing-17 0 $spacing-30;
+                font-size: $font-size-card-small;
+                line-height: $font-size-modal-title;
+                p {
+                    margin: 0;
+                    font-size: $font-size-card-small;
+                    line-height: $font-size-modal-title;
+                    &:not(:last-child) {
+                        margin-bottom: $spacing-25;
+                    }
+                    &:last-child {
+                        margin-bottom: 0;
+                    }
+                }
+            }
+            &__price {
+                background-color: $pathpal-grey-bg-color;
+                color: $master-brand-color;
+                display: inline-flex;
+                font-size: $font-size-card-small;
+                line-height: $font-size-progress-value;
+                border-radius: $spacing-8;
+                padding: $font-size-extra-small $spacing-8;
+            }
+            &__name {
+                font-size: $font-size-card-title;
+                line-height: $font-size-modal-title;
+                margin-right: $spacing-27;
+                margin-bottom: 0;
+            }
+            &__time {
+                font-size: $font-size-card-title;
+                line-height: $font-size-modal-title;
+                color: $pathpal-grey-color;
+            }
+            &__header {
+                display: flex;
+                align-items: center;
+                flex-wrap: wrap;
+                row-gap: $spacing-8;
+            }
+            &__actions {
+                display: flex;
+                gap: $font-size-extra-small;
+                align-items: center;
+            }
+        }
+        .home__workshops {
+            &-heading-content-left-content {
+                display: flex;
+                gap: $font-size-extra-small-2;
+                align-items: center;
+            }
+            &-heading-content-left {
+                p {
+                    margin-bottom: 0;
+                    color: $master-brand-color;
+                    font-size: $font-size-card-small;
+                    line-height: $font-size-modal-title;
+                }
+            }
+            &-heading {
+                .btn--back {
+                    margin-right: $spacing-8;
+                }
+                .status-tag {
+                    padding: $spacing-9 $font-size-extra-small;
+                    .icon-check-mark {
+                        font-size: $spacing-7;
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+@include bp-min($bp-lg) {
+    .home__main {
+        &--workshops-details {
+            .card--type-10 {
+                .card__image {
+                    max-width: 19.841vw;
+                }
+            }
+            .home__workshops-heading-content {
+                display: flex;
+                justify-content: space-between;
+                gap: $font-size-extra-small;
+                align-items: center;
+                row-gap: $spacing-15;
+                .home__workshops-heading-content-left {
+                    display: flex;
+                    align-items: center;
+                    gap: $spacing-36;
+                }
+            }
+        }
+    }
+}
+
+@include bp-min($bp-xl) {
+    .home__main {
+        &--workshops-details {
+            .card {
+                &.session-card {
+                    margin-top: $spacing-36;
+                    max-width: 43.981vw;
+                    margin-bottom: $spacing-39;
+                }
+            }
+        }
+    }
+}
+
+@include bp-max($bp-lg - 1) {
+    .home__main {
+        &--workshops-details {
+            .card--type-10 {
+                padding: $spacing-26 $spacing-25;
+                .card__image {
+                    max-width: 100%;
+                    margin-bottom: $spacing-29;
+                    img {
+                        width: 100%;
+                    }
+                }
+            }
+            .home__workshops-heading-buttons--mobile {
+                margin-left: auto;
+            }
+            .home__workshops-heading-content {
+                .home__workshops-heading-buttons {
+                    display: none;
+                }
+            }
+        }
+    }
+}
+
+@include bp-max($bp-md) {
+    .home__main {
+        &--workshops-details {
+            .home__greeting-title {
+                margin: $spacing-20 0 $spacing-13;
+            }
+        }
+    }
+}

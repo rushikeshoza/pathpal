@@ -1,0 +1,89 @@
+@use "../common/variable" as *;
+@use "../common/mixin" as *;
+@use "../components/forms.scss";
+@use "../components/btn.scss";
+@use "../components/alert.scss";
+
+.login {
+    &__content {
+        width: 100%;
+        .login__title {
+            font-size: $font-size-modal-title;
+            margin-bottom: $spacing-40;
+        }
+        .google-login {
+            border: 1px solid $grey-inactive-color;
+            border-radius: $spacing-8;
+            padding: $font-size-progress-value $spacing-20 $spacing-19;
+        }
+    }
+    &__google-link {
+        display: flex;
+        align-items: center;
+        gap: $font-size-small;
+        justify-content: center;
+        span {
+            font-size: $font-size-card-small;
+            color: $pathpal-black-color;
+        }
+    }
+    &__divider {
+        display: flex;
+        align-items: center;
+        text-align: center;
+        margin: $spacing-20 0;
+    }
+    &__divider-text {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        color: $pathpal-black-color;
+        font-size: $font-size-small;
+        &::before,
+        &::after {
+          content: "";
+          flex: 1;
+          height: .5px;
+          background: $grey-inactive-color;
+        }
+    
+        &::before {
+          margin-right: $font-size-small;
+        }
+    
+        &::after {
+          margin-left: $font-size-small;
+        }
+    }
+    &__left {
+        .signup__logo {
+            margin-bottom: $spacing-40;
+        }
+    }
+}
+
+@include bp-min($bp-lg) {
+    .login {
+        &__content {
+            max-width: 28.042vw;
+        }
+    }
+}
+
+@include bp-max($bp-md - 1) {
+    .login {
+        &__left {
+            padding: $spacing-32 $spacing-20;
+            .signup__logo {
+                display: block;
+                margin-bottom: 0;
+            }
+        }
+        &__content {
+            margin: 121px 0;
+            .login__title {
+                text-align: center;
+            }
+        }
+    }
+}

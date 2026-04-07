@@ -1,0 +1,74 @@
+.workshop-review-overlay {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, calc(20px + 0 * (100vw - 375px) / 1137), 20px);
+  background-color: rgba(208, 208, 208, 0.6);
+}
+
+.workshop-review-overlay--signup {
+  display: none;
+  position: fixed;
+  inset: 0;
+}
+.workshop-review-overlay--signup.is-open {
+  display: flex;
+}
+
+.workshop-review-modal__close {
+  font-size: clamp(20px, calc(20px + 0 * (100vw - 375px) / 1137), 20px);
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: clamp(15px, calc(15px + 0 * (100vw - 375px) / 1137), 15px);
+  cursor: pointer;
+}
+
+.workshop-review-modal {
+  width: 100%;
+  max-width: 489px;
+  background-color: #fff;
+  border-radius: clamp(12px, calc(12px + 0 * (100vw - 375px) / 1137), 12px);
+  box-shadow: 0px 1px 3px 0px rgba(0, 0, 0, 0.102);
+}
+.workshop-review-modal__body {
+  padding: clamp(36px, calc(36px + 0 * (100vw - 375px) / 1137), 36px) clamp(20px, calc(20px + 0 * (100vw - 375px) / 1137), 20px) clamp(30px, calc(30px + 0 * (100vw - 375px) / 1137), 30px);
+  text-align: center;
+}
+.workshop-review-modal__body > * {
+  margin-left: auto;
+  margin-right: auto;
+}
+.workshop-review-modal__buttons {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, calc(10px + 0 * (100vw - 375px) / 1137), 10px);
+  margin-top: clamp(20px, calc(20px + 0 * (100vw - 375px) / 1137), 20px);
+}
+.workshop-review-modal__buttons button {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, calc(8px + 0 * (100vw - 375px) / 1137), 8px);
+}
+.workshop-review-modal__buttons button img {
+  width: 24px;
+  height: 24px;
+}
+
+@media (min-width: 1025px) {
+  .workshop-review-modal {
+    max-width: 40vw;
+  }
+}
+@media (min-width: 1441px) {
+  .workshop-review-modal {
+    max-width: 32.341vw;
+  }
+  .workshop-review-modal__body .workshop-review-modal__title,
+  .workshop-review-modal__body .workshop-review-modal__subtitle,
+  .workshop-review-modal__body .workshop-review-modal__enjoy {
+    max-width: 23.148vw;
+  }
+}
+
+/*# sourceMappingURL=signin-popup.css.map */

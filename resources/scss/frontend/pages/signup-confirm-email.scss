@@ -1,0 +1,146 @@
+@use "../common/variable" as *;
+@use "../common/mixin" as *;
+@use "../components/btn.scss";
+@use "../components/alert.scss";
+@use "../components/signin-popup.scss";
+
+.signup {
+    &--confirm-email {
+        .signup {
+            &__right {
+                position: relative;
+                overflow: hidden;
+                img {
+                    max-width: 100%;
+                }
+            }
+            &__verify {
+                &-title {
+                    color: $pathpal-black-color;
+                    font-size: $font-size-modal-title;
+                    margin-bottom: $spacing-4;
+                }
+                &-description {
+                    color: $pathpal-grey-color;
+                    margin: 0;
+                    font-size: $font-size-card-small;
+                    a {
+                        color: $pathpal-black-color;
+                    }
+                }
+                &-resend {
+                    color: $pathpal-black-color;
+                    font-size: $font-size-small;
+                    margin: 0 auto;
+                    line-height: $font-size-progress-value;
+                    a {
+                        color: $pathpal-black-color;
+                        text-decoration: underline;
+                        text-underline-offset: $spacing-3;
+                    }
+                    button {
+                        color: $pathpal-black-color;
+                        font-size: $font-size-small;
+                        line-height: $font-size-progress-value;
+                        border: 0;
+                        padding: 0;
+                        border-radius: 0;
+                        min-height: auto;
+                    }
+                }
+            }
+        }
+        .btn--full {
+            margin: $spacing-50 0 $spacing-30;
+        }
+    }
+}
+
+@include bp-min($bp-md) {
+    .signup {
+        &--confirm-email {
+            .signup {
+                &__right {
+                    &-content {
+                        position: absolute;
+                        right: -32vw;
+                        bottom: -35vw;
+                    }
+                }
+                &__social {
+                    bottom: $spacing-34;
+                    right: $spacing-39;
+                    position: absolute;
+                    padding: 0;
+                    z-index: 1;
+                }
+            }
+        }
+    }
+}
+
+@include bp-min($bp-lg) {
+    .signup {
+        &--confirm-email {
+            .signup {
+                &__right {
+                    &-content {
+                        position: absolute;
+                        right: -29vw;
+                        bottom: -18vw;
+                    }
+                }
+                &__content {
+                    max-width: 27.116vw;
+                }
+            }
+        }
+    }
+}
+
+@include bp-min($bp-md) {
+    @include bp-max($bp-lg - 1) {
+        .signup {
+            &--confirm-email {
+                .signup {
+                    &__right {
+                       height: 60vh;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@include bp-max($bp-lg - 1 ) {
+    .signup {
+        &__content {
+            &--verify {
+                text-align: center;
+            }
+        }
+    }
+}
+
+@include bp-max($bp-md - 1) {
+    .signup {
+        &--confirm-email {
+            padding: $spacing-32 0;
+            .signup {
+                &__logo {
+                    display: block;
+                }
+                &__content {
+                    &--verify {
+                        margin-top: 134px;
+                    }
+                }
+                &__verify-resend {
+                    a {
+                        text-underline-offset: 3.5px;
+                    }
+                }
+            }
+        }
+    }
+}

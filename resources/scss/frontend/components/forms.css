@@ -1,0 +1,210 @@
+.field {
+  margin-bottom: 20px;
+}
+.field label,
+.field input {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+.field label {
+  font-size: clamp(14px, calc(14px + 0 * (100vw - 375px) / 1137), 14px);
+  color: #2f3239;
+  margin-bottom: 7px;
+}
+.field textarea,
+.field select,
+.field input {
+  font-size: clamp(14px, calc(14px + 0 * (100vw - 375px) / 1137), 14px);
+  color: #2f3239;
+  border: 1px solid #e3e3e3;
+  border-radius: 6px;
+  padding: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  background-color: transparent;
+  width: 100%;
+  line-height: clamp(18px, calc(18px + 0 * (100vw - 375px) / 1137), 18px);
+}
+.field textarea::-moz-placeholder, .field select::-moz-placeholder, .field input::-moz-placeholder {
+  color: #96989a;
+}
+.field textarea::placeholder,
+.field select::placeholder,
+.field input::placeholder {
+  color: #96989a;
+}
+.field textarea.login__input--password,
+.field select.login__input--password,
+.field input.login__input--password {
+  padding-right: 30px;
+}
+.field select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  padding-right: 26px;
+}
+.field select:focus + .icon-down-arrow {
+  transform: translateY(-50%) rotate(180deg);
+}
+.field .select {
+  position: relative;
+}
+.field .select .icon-down-arrow {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  font-size: 6px;
+  transform: translateY(-50%);
+  transition: transform 0.3s ease-out;
+}
+.field input[type=date] {
+  -moz-appearance: none;
+       appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  padding-right: 40px;
+}
+.field input[type=date]::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  position: absolute;
+  right: 10px;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+.field input[type=date]::after {
+  content: "\e91d";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-family: "icomoon";
+}
+.field .icon-Invisible {
+  font-size: 11px;
+}
+.field .icon-Visible {
+  font-size: 9px;
+}
+.field .login__password {
+  position: relative;
+}
+.field .login__password-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+.field .login__forgot {
+  font-size: clamp(14px, calc(14px + 0 * (100vw - 375px) / 1137), 14px);
+}
+.field__inner {
+  display: flex;
+  gap: 10px;
+}
+.field__inner select,
+.field__inner input {
+  width: calc((100% - 10px) / 2);
+}
+
+.login__form + .signup__login {
+  margin: 20px 0 0;
+  text-align: left;
+}
+.login__options {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  position: relative;
+  font-size: clamp(14px, calc(14px + 0 * (100vw - 375px) / 1137), 14px);
+  color: #96989a;
+}
+.checkbox__box {
+  width: 16px;
+  height: 16px;
+  border: 1px solid #eaeaeb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+.checkbox i {
+  font-size: 6px;
+  display: none;
+}
+.checkbox input {
+  opacity: 0;
+  visibility: hidden;
+  margin: 0;
+  position: absolute;
+  inset: 0;
+}
+.checkbox input:checked + .checkbox__box {
+  background: #573eff;
+  color: #fff;
+}
+.checkbox input:checked + .checkbox__box i {
+  display: block;
+}
+
+.toggle {
+  position: relative;
+  display: inline-block;
+  width: 51px;
+  height: 31px;
+}
+.toggle input {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+}
+.toggle-slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(120, 120, 128, 0.32);
+  border-radius: 24px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.toggle-slider::before {
+  content: "";
+  position: absolute;
+  width: 27px;
+  height: 27px;
+  left: 2px;
+  top: 2px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.3s;
+}
+.toggle input:checked + .toggle-slider {
+  background: #573eff;
+}
+.toggle input:checked + .toggle-slider::before {
+  transform: translateX(20px);
+}
+
+@media (max-width: 767px) {
+  .toggle {
+    width: 48px;
+  }
+  .toggle input:checked + .toggle-slider:before {
+    transform: translateX(17px);
+  }
+}/*# sourceMappingURL=forms.css.map */

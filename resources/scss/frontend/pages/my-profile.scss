@@ -1,0 +1,889 @@
+@use "../common/variable" as *;
+@use "../common/mixin" as *;
+@use "../components/breadcrumbs" as *;
+@use "../components/forms" as *;
+@use "../pages/connection-profile-bio-update" as *;
+
+.profile {
+    display: flex;
+    padding: $spacing-24 $spacing-25 $spacing-31;
+    flex-wrap: wrap;
+    gap: $spacing-32;
+
+    &__title {
+        font-size: $font-size-progress-value;
+        line-height: $font-size-modal-title;
+        color: $master-brand-color;
+        padding: 0 $font-size-card-title;
+        display: none;
+    }
+
+    &__content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
+        &-card {
+            background-color: $pathpal-discount-bg-color;
+            border-radius: $spacing-8;
+            border: 1px solid $grey-inactive-color;
+        }
+
+        &-discount {
+            background-color: $pathpal-discount-bg-color;
+            color: $master-brand-color;
+            border-radius: $spacing-8 $spacing-8 0 0;
+            padding: $font-size-small $font-size-progress-value $font-size-progress-value;
+            display: flex;
+            align-items: center;
+            gap: $spacing-8;
+
+            &-badge {
+                font-size: $font-size-card-title;
+                letter-spacing: -.16px;
+            }
+        }
+
+        &-plan {
+            padding: $font-size-small $font-size-progress-value $spacing-17;
+            background-color: $color-white;
+            border-radius: $spacing-8;
+        }
+    }
+
+    &__trial {
+        color: $pathpal-black-color;
+
+        &-days {
+            display: flex;
+            align-items: center;
+            gap: $font-size-extra-small;
+            justify-content: space-between;
+            font-size: $font-size-card-title;
+        }
+    }
+
+    &__days {
+        color: $pathpal-grey-color;
+    }
+
+    .btn--full {
+        margin-top: $spacing-8;
+    }
+
+    .icon-Close {
+        margin-left: auto;
+        font-size: $spacing-17;
+        color: $pathpal-black-color;
+        cursor: pointer;
+    }
+
+    &__plan-name {
+        color: $pathpal-grey-color;
+        line-height: $font-size-calendar-stat-value;
+    }
+
+    &__main {
+        flex: 1;
+        min-width: 0;
+    }
+
+    &__panel {
+        background-color: $color-white;
+        margin-top: $spacing-27;
+    }
+
+    &__primary-tabs {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: $spacing-50;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+        margin-bottom: $spacing-15;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    &__primary-tab {
+        font-size: $spacing-24;
+        line-height: $spacing-29;
+        color: $pathpal-black-color;
+        text-decoration: none;
+        min-width: fit-content;
+
+        &.is-active {
+            color: $master-brand-color;
+        }
+    }
+
+    &__secondary-tabs {
+        display: flex;
+        flex-wrap: nowrap;
+        border-bottom: 1px solid $grey-inactive-color;
+        justify-content: space-between;
+        margin-bottom: $spacing-50;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    &__secondary-tab {
+        text-decoration: none;
+        color: $pathpal-black-color;
+        font-size: $font-size-card-title;
+        line-height: $spacing-44;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -1px;
+        min-width: fit-content;
+        padding: 0 $spacing-25;
+
+        &.is-active {
+            color: $master-brand-color;
+            border-bottom-color: $master-brand-color;
+        }
+    }
+
+    &__tab-panel {
+        display: none;
+
+        &.is-active {
+            display: block;
+        }
+    }
+
+    &__info-list {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__info-row {
+        display: flex;
+        align-items: center;
+        gap: $spacing-13;
+        border-bottom: 1px solid $grey-inactive-color;
+        padding: $spacing-24 0;
+
+        &:last-child {
+            border-bottom: 0;
+        }
+
+        &:first-child {
+            padding-top: 0;
+        }
+    }
+
+    &__info-label {
+        margin: 0 0 $spacing-7;
+        font-size: $font-size-likes-title;
+        color: $pathpal-black-color;
+    }
+
+    &__info-hint {
+        margin: 0;
+        color: $pathpal-grey-color;
+        font-size: $font-size-likes-title;
+    }
+
+    &__info-value {
+        margin: 0;
+        color: $pathpal-black-color;
+        font-size: $font-size-card-small;
+    }
+
+    &__info-edit {
+        color: $master-brand-color;
+        font-size: $font-size-card-small;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+        background: none;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+    }
+
+    &__section-title {
+        font-size: $font-size-modal-title;
+        line-height: $spacing-55;
+    }
+
+    &__detail-list {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__detail-row {
+        display: flex;
+        align-items: center;
+        gap: $spacing-17;
+        padding: $spacing-24 0;
+        justify-content: space-between;
+
+        &:not(:last-child) {
+            border-bottom: 1px solid $grey-inactive-color;
+        }
+
+        &.pt-0 {
+            padding-top: 0;
+        }
+    }
+
+    &__detail-label {
+        margin: 0 0 $spacing-9;
+        font-size: $font-size-likes-title;
+        line-height: $font-size-progress-value;
+    }
+
+    &__detail-value {
+        margin: 0;
+        color: $pathpal-grey-color;
+        font-size: $font-size-likes-title;
+        line-height: $font-size-progress-value;
+    }
+
+    &__detail-visibility-wrap {
+        display: flex;
+        align-items: center;
+        gap: $font-size-progress-value;
+    }
+
+    &__detail-visibility {
+        font-size: $font-size-card-small;
+        line-height: $font-size-progress-value;
+        color: $pathpal-grey-color;
+    }
+
+    &__empty-state {
+        margin-top: -24px;
+    }
+
+    &__bio-form {
+        label {
+            margin-bottom: $font-size-small;
+        }
+
+        .field {
+            margin-bottom: $spacing-35;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+    }
+
+    &__empty-state-buttons {
+        margin-bottom: $font-size-extra-small;
+        display: flex;
+        justify-content: flex-end;
+
+        .btn--xs {
+            border-radius: $spacing-30;
+            min-height: $spacing-32;
+            padding: 0 $spacing-9;
+        }
+    }
+
+    &__tooltip {
+        max-width: 200px;
+        min-width: 200px;
+        font-size: $font-size-extra-small-2;
+        line-height: $font-size-progress-value;
+        background: $pathpal-black-color;
+        color: $color-white;
+        border-radius: $spacing-8;
+        padding: $spacing-9 $font-size-small $font-size-extra-small-2;
+        position: absolute;
+        left: 0;
+        bottom: calc(100% + 4px);
+        opacity: 0;
+        visibility: hidden;
+        transition: all .3s ease-out;
+    }
+
+    &__tooltip-trigger {
+        position: relative;
+        display: inline-flex;
+        cursor: pointer;
+
+        &:hover {
+            .profile__tooltip {
+                opacity: 1;
+                visibility: visible;
+            }
+        }
+    }
+
+    .card--type-5 {
+        margin-bottom: $spacing-24;
+    }
+
+    &__likes {
+        margin-bottom: $spacing-24;
+
+        &-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: $font-size-extra-small;
+        }
+
+        &-user {
+            display: flex;
+            gap: $spacing-19;
+            align-items: center;
+        }
+
+        &-item {
+            &:not(:last-child) {
+                border-bottom: 1px solid $grey-inactive-color;
+                padding-bottom: $spacing-24;
+                margin-bottom: $spacing-24;
+            }
+        }
+
+        &-avatar {
+            width: 52px;
+            height: 51px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        &-subname {
+            margin-bottom: 0;
+            font-size: $font-size-likes-subtitle;
+            color: $pathpal-grey-color;
+            line-height: $font-size-h3;
+        }
+
+        &-name {
+            margin-bottom: $spacing-9;
+            font-size: $font-size-likes-title;
+            line-height: $font-size-h3;
+        }
+
+        &-btn-icon {
+            color: $color-error;
+            font-size: $font-size-small;
+        }
+
+        &-btn {
+            &--unlike {
+                gap: $font-size-extra-small;
+            }
+        }
+
+        &-actions {
+            display: flex;
+            gap: $font-size-extra-small;
+        }
+    }
+
+    &__info-row--workplace {
+       .profile__info-value {
+        display: flex;
+        align-items: center;
+        gap: $spacing-13;
+        row-gap: $spacing-17;
+       }
+       .profile__info-value-label {
+        color: $pathpal-grey-color;
+        font-size: $font-size-card-small;
+        line-height: $font-size-progress-value;
+       }
+    }
+
+    .connection-profile__photos-title {
+        font-size: $font-size-likes-title;
+        line-height: $font-size-progress-value;
+    }
+
+    &__subscription {
+        margin-top: $spacing-27;
+    }
+
+    &__subscription-card {
+        border: 1px solid $master-brand-color;
+        border-radius: $spacing-8;
+        padding: $font-size-card-title $font-size-progress-value $spacing-25 $spacing-20;
+        background-color: $color-white;
+    }
+
+    &__subscription-card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: $spacing-13;
+        margin-bottom: 0;
+    }
+
+    &__subscription-plan {
+        margin: 0;
+        font-size: $font-size-extra-small;
+        line-height: 1.2;
+        text-transform: uppercase;
+        color: $master-brand-color;
+    }
+
+    &__subscription-badge {
+        display: inline-flex;
+        align-items: center;
+        flex-shrink: 0;
+        padding: $font-size-extra-small;
+        border-radius: $spacing-30;
+        font-size: $font-size-extra-small-2;
+        line-height: $font-size-small;
+        color: $master-brand-color;
+        background-color: $pathpal-blue-bg-color;
+    }
+
+    &__subscription-member {
+        margin: 0 0 $spacing-7;
+        font-size: $font-size-card-small;
+        color: $pathpal-black-color;
+        line-height: 1;
+    }
+
+    &__subscription-cancel {
+        display: inline-block;
+        font-size: $font-size-small;
+        color: $master-brand-color;
+        text-decoration: none;
+        line-height: $spacing-15;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    &__subscription-note {
+        margin: $font-size-progress-value 0 0;
+        font-size: $font-size-small;
+        line-height: $spacing-19;
+        color: $pathpal-grey-color;
+    }
+
+    &__subscription-upgrade {
+        display: inline-block;
+        margin-top: $spacing-24;
+        font-size: $font-size-card-small;
+        line-height: $spacing-17;
+        color: $master-brand-color;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+}
+
+// Reusable profile field editor
+.profile-edit-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+
+    .btn--back {
+        margin-bottom: $spacing-15;
+    }
+
+    &.is-open {
+        pointer-events: auto;
+        visibility: visible;
+        opacity: 1;
+        padding: $spacing-20;
+    }
+
+    &__backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(47, 50, 57, 0.45);
+        cursor: pointer;
+    }
+
+    &__dialog {
+        position: relative;
+        width: 100%;
+        max-width: 489px;
+        overflow: auto;
+        background: $color-white;
+        border-radius: $font-size-small;
+        padding: $spacing-24 $spacing-20 $spacing-24;
+        display: flex;
+        flex-direction: column;
+        pointer-events: auto;
+        max-height: 90vh;
+        overflow-y: auto;
+
+        .btn--back {
+            align-self: flex-start;
+        }
+    }
+
+    &__slot {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+    &__panel {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__title {
+        margin: 0;
+        font-size: $font-size-modal-title;
+        line-height: $spacing-42;
+    }
+
+    &__hint {
+        font-size: $font-size-card-small;
+        line-height: $font-size-modal-title;
+        color: $pathpal-grey-color;
+        margin-bottom: $spacing-20;
+    }
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-20;
+        padding: 0;
+    }
+
+    &__field {
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-7;
+
+        &.field {
+            margin-top: $spacing-7;
+            margin-bottom: 0;
+
+            .profile-edit-modal__label {
+                margin-bottom: 0;
+            }
+        }
+
+        &--select {
+            position: relative;
+            margin-top: $spacing-7;
+
+            +.profile-edit-modal__field--select {
+                margin-top: 0;
+            }
+        }
+    }
+
+    &__select-wrap {
+        position: relative;
+        width: 100%;
+    }
+
+    &__label {
+        font-size: $font-size-card-small;
+        line-height: $font-size-progress-value;
+    }
+
+    // Inline validation (profile-tab.js): modal fields are not inside `.field`, so Bootstrap
+    // `.text-danger` / `.invalid-feedback` may not apply — use design-token error color.
+    .invalid-feedback,
+    .profile-field-error,
+    .mobile-error-container .invalid-feedback,
+    .mobile-error-container .profile-field-error {
+        color: $color-error;
+        font-size: $font-size-small;
+        line-height: $font-size-progress-value;
+        margin-top: $spacing-7;
+        display: block;
+        text-align: left;
+    }
+
+    &__input,
+    &__select {
+        width: 100%;
+        font-size: $font-size-card-small;
+        color: $pathpal-black-color;
+        border: 1px solid $grey-inactive-color;
+        border-radius: $spacing-8;
+        padding: $font-size-extra-small $font-size-small;
+        line-height: $font-size-progress-value;
+        background: $color-white;
+        box-sizing: border-box;
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, .1);
+        max-height: fit-content;
+
+        &::placeholder {
+            color: $pathpal-grey-disabled-color;
+        }
+    }
+
+    &__select {
+        appearance: none;
+        padding-right: $spacing-40;
+        cursor: pointer;
+    }
+
+    &__chevron {
+        position: absolute;
+        right: $font-size-card-small;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: none;
+        color: $pathpal-grey-color;
+    }
+
+    &__visibility {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: $spacing-17;
+    }
+
+    &__visibility-text {
+        font-size: $font-size-card-small;
+        line-height: $font-size-progress-value;
+        color: $pathpal-grey-color;
+    }
+
+    &__confirm-actions {
+        display: flex;
+        flex-direction: column;
+        gap: $font-size-small;
+        width: 100%;
+        margin-top: $font-size-modal-title;
+    }
+
+    &__confirm-btn {
+        width: 100%;
+        border-radius: $spacing-8;
+    }
+
+    &__save {
+        width: 100%;
+        margin-top: $spacing-20;
+        border-radius: $spacing-8;
+    }
+
+    &--unblock {
+        z-index: 11;
+    }
+}
+
+@include bp-min($bp-md) {
+    .profile {
+        &__info {
+            &-label-wrap {
+                width: calc(100% - 40vw);
+            }
+            &-workplace-name,
+            &-edit {
+                margin-left: auto;
+            }
+            &-workplace-name {
+                margin-bottom: 0;
+            }
+        }
+
+        &__detail-main {
+            width: calc(100% - 40vw);
+        }
+    }
+}
+
+@include bp-min($bp-lg) {
+    .profile {
+        &__sidebar {
+            display: flex;
+            background-color: $pathpal-grey-bg-color;
+            border-radius: $font-size-card-title;
+            width: 30vw;
+            padding: $spacing-25 $spacing-17 $spacing-17;
+            flex-direction: column;
+            height: calc(100vh - 123px);
+        }
+
+        &__title {
+            display: block;
+        }
+
+        &__detail-main,
+        &__info-label-wrap {
+            width: calc(100% - 22.354vw);
+        }
+
+        &__secondary-tabs {
+            margin-bottom: $spacing-56;
+        }
+
+        &__detail-visibility-wrap {
+            gap: $spacing-36;
+        }
+
+        &__bio-form {
+            max-width: 43.386vw;
+
+            input,
+            textarea {
+                padding: $font-size-progress-value $spacing-24 $spacing-19;
+            }
+
+            textarea {
+                min-height: 173px;
+            }
+        }
+
+        &__tooltip {
+            min-width: 290px;
+            max-width: 290px;
+        }
+
+        &-edit-modal {
+            &__dialog {
+                max-width: 40vw;
+            }
+        }
+    }
+}
+
+@include bp-min($bp-xl) {
+    .profile {
+        &__sidebar {
+            width: 20.04vw;
+        }
+
+        &__main {
+            max-width: 58.862vw;
+            padding-top: $font-size-modal-title;
+        }
+
+        .connection-profile__photos-grid {
+            max-width: 46.958vw;
+        }
+
+        &__subscription {
+            max-width: 25.661vw;
+        }
+        &__info-row--workplace {
+            .profile__info-value {
+             gap: $spacing-22;
+            }
+         }
+    }
+}
+
+@include bp-min($bp-xxl) {
+    .profile {
+        &-edit-modal {
+            &__dialog {
+                max-width: 32.341vw;
+                padding: $spacing-40 $spacing-32;
+            }
+        }
+    }
+}
+
+@include bp-max($bp-lg - 1) {
+    .profile {
+        padding: $spacing-34 $spacing-20 $spacing-24;
+
+        &__sidebar {
+            width: 100%;
+            min-height: auto;
+            order: 2;
+        }
+
+        &__content {
+            gap: $spacing-17;
+        }
+
+        &__main {
+            width: 100%;
+        }
+
+        &__primary-tabs {
+            margin-right: -20px;
+        }
+
+        &__secondary-tabs {
+            gap: $spacing-8 $spacing-17;
+            margin-right: -20px;
+        }
+
+        &__section-title {
+            &:first-child {
+                margin-top: -15px;
+            }
+        }
+
+        &__detail-label {
+            margin-bottom: 5px;
+        }
+
+        &__panel {
+            min-height: calc(100vh - 300px);
+        }
+
+        &__subscription {
+            margin-bottom: $spacing-20;
+        }
+    }
+}
+
+@include bp-max($bp-md - 1) {
+    .profile {
+        row-gap: 0;
+
+        &__info {
+            &-row {
+                flex-wrap: wrap;
+                justify-content: space-between;
+                row-gap: $spacing-24;
+                &--workplace {
+                    align-items: flex-start;
+                    .profile__info-label-wrap {
+                        width: calc(100% - 170px);
+                    }
+                    .profile__info-value {
+                        width: 90px;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: flex-end;
+                    }
+                }
+            }
+            &-workplace-name {
+                order: 4;
+            }
+            &-value {
+                width: 100%;
+                order: 3;
+            }
+
+            &-label-wrap {
+                width: calc(100% - 40px);
+            }
+        }
+
+        &__detail-main {
+            width: 32.061vw;
+
+            &--connection-preferences {
+                width: calc(100% - 70px);
+            }
+        }
+    }
+}

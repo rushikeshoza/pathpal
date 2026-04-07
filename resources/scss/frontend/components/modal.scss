@@ -1,0 +1,323 @@
+@use "../common/variable" as *;
+@use "../common/mixin" as *;
+
+// Modal Styles
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: $pathpal-modal-overlay-bg;
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  align-items: center; // Center vertically on desktop
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+
+  &.is-visible {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.modal-container {
+  background: #fff;
+  width: 100%;
+  max-width: 600px;
+  border-radius: $spacing-8;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  transform: translateY(20px);
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  max-height: 90vh;
+  overflow-y: auto;
+
+  .modal-overlay.is-visible & {
+    transform: translateY(0);
+  }
+}
+
+.modal-profile {
+  &__header {
+    position: relative;
+    height: 180px;
+  }
+
+  &__cover {
+    height: 100%;
+    width: 100%;
+  }
+
+  &__info-basic {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $spacing-23;
+    column-gap: $spacing-10;
+    row-gap: $spacing-23;
+  }
+
+  &__close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    color: $color-white;
+    transition: all 0.2s ease;
+    background-color: transparent;
+    padding: 0;
+    font-size: $spacing-20;
+  }
+
+  &__avatar-container {
+    position: absolute;
+    bottom: -60px;
+    left: 32px;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 6px solid #fff;
+    background: #fff;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  &__avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    &--placeholder {
+      background: $pathpal-grey-bg-color;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: $pathpal-grey-color;
+
+      svg {
+        width: 60px;
+        height: 60px;
+      }
+    }
+  }
+
+  &__body {
+    padding: 82px 32px 32px;
+  }
+
+  &__actions-top {
+    display: flex;
+    justify-content: flex-end;
+    padding-right: $spacing-30;
+    gap: 10px;
+    position: relative;
+    top: 23px;
+
+    .btn {
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      line-height: 18px;
+      min-height: auto;
+
+      &--message {
+        border: 2px solid $pathpal-blue-bg-color;
+        background: transparent;
+        color: $color-primary;
+      }
+
+      &--like {
+        svg {
+          width: 18px;
+          height: 18px;
+        }
+      }
+    }
+  }
+
+  &__name {
+    font-size: $font-size-modal-title;
+    margin: 0 0 4px;
+    width: 100%;
+  }
+
+  &__subinfo {
+    font-size: $font-size-card-small;
+    color: $pathpal-grey-color;
+    margin: 0;
+    line-height: $spacing-17;
+  }
+
+  &__tags {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 0;
+
+    .tag {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+
+      &--light {
+        background: $pathpal-grey-bg-color;
+        color: $pathpal-grey-color;
+      }
+
+      &--primary {
+        background: $master-brand-color;
+        color: $color-white;
+      }
+    }
+  }
+
+  &__headline {
+    font-size: $font-size-card-small;
+    line-height: $spacing-22;
+    color: $pathpal-grey-color;
+    margin-bottom: 40px;
+  }
+
+  &__tabs {
+    display: flex;
+    border-bottom: 1px solid #f0f0f0;
+    margin-bottom: 24px;
+  }
+
+  &__tab {
+    background: none;
+    border: none;
+    padding: 0 25px;
+    font-size: 16px;
+    color: $pathpal-black-color;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.2s ease;
+    line-height: $spacing-44;
+
+    &.is-active {
+      color: $color-primary;
+
+      &:after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: $color-primary;
+      }
+    }
+  }
+
+  &__details-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    .detail-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: #fff;
+      border: 1px solid #e3e3e3;
+      border-radius: 8px;
+      font-size: 14px;
+      i {
+        font-size: 16px;
+      }
+
+      svg {
+        width: 18px;
+        height: 18px;
+        color: #777;
+      }
+    }
+  }
+
+  &__text-content {
+    h4 {
+      font-weight: $font-weight-semibold;
+      font-size: $font-size-card-title;
+      line-height: $spacing-19;
+      margin-bottom: $font-size-small;
+    }
+    p {
+      font-size: $font-size-card-small;
+      line-height: $spacing-22;
+      color: $pathpal-grey-color;
+    }
+  }
+
+  &__photos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+
+    .photo-item {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      overflow: hidden;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+  }
+}
+
+.is-hidden {
+  display: none;
+}
+
+@include bp-min($bp-xl) {
+  .modal-profile {
+    &__avatar-container {
+      width: 157px;
+      height: 157px;
+    }
+    .modal-profile__close {
+      top: $spacing-40;
+      right: $spacing-34;
+    }
+  }
+}
+
+@include bp-max($bp-lg - 1) {
+  .modal-profile {
+    &__actions-top {
+      .btn.modal-profile__btn--like {
+        font-size: 0;
+        gap: 0;
+      }
+    }
+  }
+}
+
+@include bp-max($bp-xs) {
+  .modal-profile__avatar-container {
+    width: 100px;
+    height: 100px;
+    svg {
+      width: 50px;
+      height: 50px;
+    }
+  }
+}

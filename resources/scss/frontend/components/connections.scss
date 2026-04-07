@@ -1,0 +1,68 @@
+@use "../common/variable" as *;
+@use "../common/mixin" as *;
+@use "modal";
+
+.likes {
+    &__row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: $font-size-extra-small;
+    }
+    &__left {
+        display: flex;
+        gap: $spacing-19;
+        align-items: center;
+    }
+    &__item {
+        &:not(:last-child) {
+            border-bottom: 1px solid $grey-inactive-color;
+            padding-bottom: $spacing-24;
+            margin-bottom: $spacing-24;
+        }
+    }
+    &__avatar {
+        width: 52px;
+        height: 51px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    &__subname {
+        margin-bottom: 0;
+        font-size: $font-size-likes-subtitle;
+        color: $pathpal-grey-color;
+        line-height: $font-size-h3;
+    }
+    &__name {
+        margin-bottom: $spacing-9;
+        font-size: $font-size-likes-title;
+        line-height: $font-size-h3;
+    }
+    .icon-Like{
+        color: $color-error;
+        font-size: $font-size-small;
+    }
+    &__btn {
+        &--unlike{
+            gap: $font-size-extra-small;
+        }
+    }
+    &__actions {
+        display: flex;
+        gap: $font-size-extra-small;
+    }
+}
+
+@include bp-max($bp-md - 1) {
+    .likes {
+        &__btn--unlike {
+            min-width: $spacing-40;
+            span {
+                display: none;
+            }
+        }
+        &__btn-text {
+            display: none;
+        }
+    }
+}

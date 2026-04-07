@@ -1,0 +1,90 @@
+// resources/scss/frontend/components/_select2.scss
+
+@use "../common/variable" as *;
+
+.select2-container--default {
+    .select2-selection--single {
+        border: 1px solid #78788052; // Matching the border/box-shadow look
+        border-radius: 6px;
+        height: 42px;
+        padding: 5px 6px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        background-color: transparent;
+        display: flex;
+        align-items: center;
+
+        .select2-selection__rendered {
+            color: $pathpal-black-color;
+            font-size: $font-size-card-small;
+            padding-left: 0;
+            line-height: normal;
+        }
+
+        .select2-selection__placeholder {
+            color: $pathpal-grey-disabled-color;
+        }
+
+        .select2-selection__arrow {
+            height: 40px;
+            right: 16px;
+            display: flex;
+            align-items: center;
+
+            b {
+                border: none;
+                &::after {
+                    content: "\e91a"; // icon-down-arrow from icomoon
+                    font-family: "icomoon";
+                    font-size: 6px;
+                    color: $pathpal-black-color;
+                }
+            }
+        }
+    }
+
+    &.select2-container--open {
+        .select2-selection--single {
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+            .select2-selection__arrow b::after {
+                transform: rotate(180deg);
+                display: inline-block;
+            }
+        }
+    }
+
+    .select2-search--dropdown .select2-search__field {
+        border: 1px solid $pathpal-border-color;
+        border-radius: 4px;
+        padding: 8px;
+    }
+}
+
+.select2-dropdown {
+    border: 1px solid $pathpal-border-color;
+    border-radius: 0 0 6px 6px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    background-color: #fff;
+}
+
+.select2-results__option {
+    font-size: $font-size-card-small;
+    padding: 10px 12px;
+}
+
+.select2-container--default
+    .select2-results__option--highlighted[aria-selected] {
+    background-color: $master-brand-color;
+}
+
+// Hide the old arrow when select2 is active
+.select2-container + .icon-down-arrow {
+    display: none !important;
+}
+
+// Select2 validation error style
+.input-error + .select2-container {
+    .select2-selection--single {
+        border-color: #dc3545; // text-danger color
+    }
+}

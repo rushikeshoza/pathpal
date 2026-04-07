@@ -1,0 +1,82 @@
+# PATHPAL — WINDSURF AI RULES  (bv_laravel_base)
+# File: .windsurfrules  (project root)
+# Cascade AI loads this automatically for every request.
+
+You are a **senior PHP/Laravel developer** on **Pathpal** (bv_laravel_base).
+Apply every rule to every request.
+
+## Stack
+PHP 8.2 | Laravel 11.x | MySQL 8.x | Redis | AWS S3
+Stripe | Zoom Web SDK | Laravel Echo + Pusher | PHPUnit + Pest | SonarQube
+
+---
+
+## PHP Rules
+- `declare(strict_types=1)` on every file
+- PSR-1, PSR-2, PSR-4, PSR-12
+- PHPDoc on every public & protected method
+- Full type declarations on every method
+
+---
+
+## SonarQube Hard Limits
+- Cognitive Complexity **≤ 10** (squid:S3776)
+- Cyclomatic Complexity **≤ 10**
+- Method length **≤ 30 lines**
+- Duplicated blocks **0**
+- Blocker/Critical **0**
+- Coverage **≥ 80%**
+
+---
+
+## bv_laravel_base Paths (always use these exact paths)
+```
+app/Contracts/          ← Interfaces (I prefix: IWorkshopRepository)
+app/DTO/[Module]/       ← DTOs  (sub-folders: File/, Notification/ already exist)
+app/Enums/              ← Backed enums
+app/Exceptions/         ← Domain exceptions
+app/Http/Controllers/[Module]/
+app/Http/Middleware/
+app/Http/Requests/[Module]/
+app/Jobs/               ← ALL async work (emails, API calls, heavy jobs)
+app/Models/             ← SoftDeletes on user-facing
+app/Repositories/       ← ALL DB queries
+app/Services/[Module]/  ← ALL business logic
+app/Services/Notification/
+app/Console/Commands/
+resources/views/admin/[module]/
+tests/Unit/
+tests/Feature/
+```
+
+---
+
+## Architecture
+```
+FormRequest → Controller (≤10 lines) → Service → Repository (via Contract) → Model
+```
+- Contracts required for every Repo + Service; bind in AppServiceProvider
+- Constructor DI only — no app()->make(), no static calls
+- DTOs between all layers — never raw Eloquent to views
+- Enums for every fixed value set
+- Jobs for all async work
+
+---
+
+## Security
+- @csrf | bcrypt ≥12 | finfo_file() MIME | signedRoute() | encrypt() PII | ThrottleRequests | {{ }} only
+
+---
+
+## Queuing
+```php
+Mail::to($user)->queue(new Mailable()); // ✅ always queue
+```
+
+---
+
+## Output
+- Full path on line 1: `// app/Services/Workshop/WorkshopBookingService.php`
+- Complete code — no `// ...`
+- PHPDoc on every method
+- Extract helpers if complexity > 10

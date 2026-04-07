@@ -1,0 +1,886 @@
+@use "../components/card";
+@use "../components/tag";
+@use "../components/btn";
+@use "../components/calendar";
+@use "../components/modal";
+@use "../common/variable" as *;
+@use "../common/mixin" as *;
+
+.home__main-top {
+  margin-bottom: 30px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid $pathpal-border-color;
+}
+
+// Filter buttons: Workshop Calendar + Scheduled (visible only below 1025px)
+.home__filter-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.home__filter-btn {
+  background-color: $color-bg;
+}
+
+.home__filter-calendar-trigger-wrap {
+  position: relative;
+}
+
+.home__filter-calendar-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 8px;
+  z-index: 20;
+  display: none;
+  min-width: 320px;
+
+  &.is-open {
+    display: block;
+  }
+}
+
+// Calendar in dropdown uses modifier .calendar--in-dropdown (see calendar.scss)
+
+.home__filter-btn-chevron {
+  margin-left: 6px;
+  font-size: 4px;
+  line-height: 1;
+  opacity: 0.9;
+}
+
+// Scheduled slide panel (right to left, < 1025px only)
+.home__scheduled-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  max-width: 400px;
+  height: 100%;
+  background-color: $color-bg;
+  z-index: 100;
+  box-shadow: -4px 0 24px $color-shadow-light;
+  transform: translateX(100%);
+  transition: transform 0.3s ease-in-out;
+  overflow-y: auto;
+
+  &.is-open {
+    transform: translateX(0);
+  }
+}
+
+.home__scheduled-panel-inner {
+  padding: 35px 20px 32px;
+  min-height: 100%;
+}
+
+.home__scheduled-panel-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  margin-bottom: 24px;
+  border: 1px solid $grey-inactive-color;
+  border-radius: 30px;
+  background-color: $pathpal-grey-bg-color;
+  color: $pathpal-grey-color;
+  font-size: $font-size-body;
+  cursor: pointer;
+
+  &:hover {
+    background-color: $pathpal-grey-bg-color;
+  }
+
+  @include focus-visible-outline;
+}
+
+.home__scheduled-panel-back-icon {
+  flex-shrink: 0;
+  width: 14px;
+}
+
+.home__scheduled-panel-content {
+  .sidebar__block--scheduled {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .sidebar__scheduled {
+    margin-bottom: 30px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid $pathpal-border-color;
+  }
+  .sidebar__progress-wrap {
+    order: 2;
+  }
+}
+
+.home__search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  max-width: 492px;
+  width: 100%;
+  margin-bottom: 30px;
+  .icon-Search {
+    font-size: $font-size-small;
+  }
+}
+
+.home__search-label {
+  position: absolute;
+  left: 14px;
+  font-size: $font-size-body;
+  color: $pathpal-grey-color;
+  pointer-events: none;
+}
+
+.home__search {
+  width: 100%;
+  padding: $spacing-9 14px $spacing-9 35px;
+  border: 1px solid $grey-inactive-color;
+  border-radius: 8px;
+  font-size: $font-size-form;
+  color: $color-text;
+  background-color: $pathpal-grey-bg-color;
+  line-height: $font-size-progress-value;
+
+  &::placeholder {
+    color: $pathpal-grey-color;
+  }
+
+  &:focus {
+    outline: 2px solid $color-focus;
+    outline-offset: 2px;
+    border-color: $color-focus;
+  }
+}
+
+.home__section--featured {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  margin-right: -50px;
+  gap: $spacing-26;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  .card {
+    min-width: $card-width;
+  }
+  .home__section-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: $card-width;
+  }
+  .home__scroll--workshops {
+    margin-right: 0;
+    flex-wrap: wrap;
+    row-gap: 0;
+    overflow: unset;
+  }
+  .home__section-head {
+    width: 100%;
+    padding-right: $spacing-50;
+    flex-wrap: nowrap;
+  }
+  .home__scroll-content {
+    display: flex;
+    gap: $spacing-20;
+  }
+  .home__scroll-left {
+    flex-shrink: 0;
+    .home__section-title {
+      margin-bottom: $spacing-20;
+    }
+  }
+}
+
+.home__greeting {
+  flex: 1;
+  min-width: 0;
+}
+
+.home__greeting-title {
+  margin: 0 0 2px;
+}
+
+.home__greeting-name {
+  font-weight: $font-weight-medium;
+}
+
+.home__greeting-subtitle {
+  margin: 0;
+  @include heading-h3;
+}
+
+.home__avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: $color-primary;
+  color: $color-bg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: $font-weight-medium;
+  flex-shrink: 0;
+}
+
+.home__avatar-check {
+  line-height: 1;
+}
+
+// Full-width layout so content fills viewport (avoids narrow column + gray space)
+.home {
+  width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+// Body: sidebar + main
+.home__body {
+  display: flex;
+  flex-wrap: wrap;
+  min-height: 100vh;
+  width: 100%;
+  min-width: 0;
+}
+
+.home__sidebar {
+  width: 100%;
+  padding: 24px 20px 32px;
+}
+
+// Sidebar blocks
+.sidebar__block {
+  margin-bottom: 15px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  &--scheduled {
+    display: flex;
+    gap: 38px;
+    flex-direction: column;
+  }
+}
+
+.sidebar__title {
+  margin: 0 0 20px;
+  font-size: $font-size-card-title;
+  color: $color-text;
+
+  .sidebar__title-muted {
+    display: block;
+    font-size: $font-size-small;
+    font-weight: $font-weight-regular;
+    color: $pathpal-grey-color;
+    margin-top: 2px;
+  }
+}
+
+// Progress circle (SVG ring with rounded segment ends, ~85% filled)
+.sidebar__progress-wrap {
+  padding: 20px 13px 15px;
+  border: 1px solid $grey-inactive-color;
+  max-width: 102px;
+  text-align: center;
+  border-radius: 8px;
+}
+
+// Set --progress-percent (0-100) on the <svg> to control fill (e.g. style="--progress-percent: 85")
+.sidebar__progress-circle {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar__progress-svg {
+  --progress-percent: 85;
+  --progress-circumference: 195;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.sidebar__progress-track {
+  stroke: $pathpal-progress-track;
+}
+
+// Dash length = percentage of circumference (195 = 2*π*31 for r=31)
+.sidebar__progress-fill {
+  stroke: $pathpal-progress-fill;
+  stroke-dasharray: calc(var(--progress-percent, 85) * var(--progress-circumference) / 100) var(--progress-circumference);
+}
+
+.sidebar__progress-value {
+  position: relative;
+  z-index: 1;
+  font-size: $font-size-progress-value;
+  color: $pathpal-progress-fill;
+  line-height: 1;
+}
+
+.sidebar__progress-label {
+  margin: 0 0 4px;
+  font-size: $font-size-small;
+}
+
+.sidebar__progress-sublabel {
+  margin: 0;
+  font-size: $font-size-extra-small;
+  color: $pathpal-grey-color;
+}
+
+// Scheduled cards in sidebar
+.sidebar__cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sidebar__card {
+  max-width: none;
+  width: 100%;
+}
+
+.sidebar__card-cta {
+  padding: 6px 10px;
+  font-size: $font-size-extra-small;
+  min-height: 28px;
+}
+
+.home__main {
+  padding: 24px 20px 40px;
+  width: 100%;
+}
+
+.home__section {
+  margin-bottom: 35px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.home__section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.home__section-title {
+  margin: 0;
+  font-size: $font-size-card-title;
+}
+
+.home__section-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.home__section-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: $pathpal-grey-bg-color;
+  color: $pathpal-grey-color;
+  font-size: 12px;
+  font-style: italic;
+  font-weight: $font-weight-medium;
+  margin-left: 6px;
+}
+
+.home__see-all {
+  font-size: $font-size-card-small;
+  color: $color-primary;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  @include focus-visible-outline;
+}
+
+// Horizontal scroll areas for workshop and profile cards
+.home__scroll {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin-right: -20px;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    height: 0;
+  }
+}
+
+.home__scroll .card {
+  flex-shrink: 0;
+  scroll-snap-align: start;
+}
+
+.home__scroll--profiles .card {
+  max-width: 230px;
+}
+
+// Recently viewed: single full-width empty state
+.home__section .card--type-5 {
+  max-width: none;
+  width: 100%;
+}
+
+// Resources: 4 cards in a row
+.home__resources {
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  margin-right: -20px;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    height: 0;
+  }
+}
+
+.home__resources .card {
+  display: inline-block;
+  vertical-align: top;
+  white-space: normal;
+  min-width: 200px;
+  max-width: 230px;
+  margin-right: 20px;
+
+  &:last-child {
+    margin-right: 0;
+  }
+}
+
+.home__resources .card__body,
+.home__resources .card__title {
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+// Daily Affirmation: horizontal scroll only when < 768px; 2 cards (no scroll) at 768–1024; same at 1025+
+.home__affirmations-wrap {
+  position: relative;
+}
+
+.home__affirmations-scrollbar {
+  display: none;
+}
+
+.home__affirmations {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+// Scroll only when < 768px (0 < viewport < 768)
+@include bp-max($bp-md - 1) {
+  .home__affirmations {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 10px;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+
+    &:active {
+      cursor: grabbing;
+    }
+
+    &.is-dragging {
+      scroll-snap-type: none;
+      scroll-behavior: auto;
+    }
+
+    &::-webkit-scrollbar {
+      height: 0;
+      display: none;
+    }
+    scrollbar-width: none;
+  }
+
+  .home__affirmation-card {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    min-width: 280px;
+    max-width: 100%;
+    pointer-events: auto;
+  }
+
+  .home__affirmations-scrollbar {
+    display: block;
+    width: 57%;
+    margin: 12px auto 0;
+    padding: 0 4px;
+  }
+
+  .home__affirmations-scrollbar-track {
+    position: relative;
+    height: 1.5px;
+    background: $grey-inactive-color;
+    border-radius: 1px;
+    cursor: pointer;
+  }
+
+  .home__affirmations-scrollbar-thumb {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    min-width: 20px;
+    background: $color-primary;
+    border-radius: 1px;
+    pointer-events: none;
+  }
+}
+
+// From 768px: 2 cards, no scroll
+@include bp-min($bp-md) {
+  .home__affirmations .card {
+    flex: 1 1 calc(50% - 10px);
+  }
+}
+
+.sidebar__workshops {
+  margin: 18px 0 0;
+  font-size: $font-size-card-small;
+
+  .sidebar__workshops-muted {
+    display: block;
+    background-color: $pathpal-grey-bg-color;
+    color: $color-primary;
+    margin-top: 8px;
+    padding: 4px 10px;
+    width: fit-content;
+    border-radius: 6px;
+    font-weight: $font-weight-regular;
+  }
+}
+
+@include bp-min($bp-lg) {
+  .home__filter-btns {
+    display: none;
+  }
+  .home__affirmations {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    scroll-snap-type: none;
+    margin-right: 0;
+    padding-right: 0;
+  }
+  .home__affirmations .card {
+    flex: 1 1 calc(50% - 10px);
+  }
+  .home__body {
+    flex-wrap: nowrap;
+  }
+  .home__sidebar {
+    padding: 20px 26px 32px;
+    flex: 0 0 370px;
+    min-width: 370px;
+    width: 370px;
+    background-color: $pathpal-sidebar-bg-color;
+    border-right: 1px solid $pathpal-border-color;
+  }
+  .home__main {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    padding: 27px 25px 40px;
+  }
+
+  .home__scroll,
+  .home__resources {
+    margin-right: -25px;
+  }
+}
+
+@include bp-min($bp-xl) {
+  .home__section--featured {
+    gap: $spacing-44;
+    .home__see-all {
+      position: absolute;
+      right: $spacing-50;
+    }
+  }
+  .home__sidebar {
+    padding: 20px 26px 32px;
+    flex-basis: 383px;
+    min-width: 383px;
+    width: 383px;
+  }
+  .home__main {
+    flex: 1;
+    padding: 27px 50px 80px 60px;
+  }
+  .home__scroll,
+  .home__resources {
+    margin-right: -50px;
+  }
+  .home__sidebar .card--type-4 .card__content {
+    padding-right: 15px;
+  }
+}
+
+// Sidebar padding 0 when < 1025px
+@include bp-max($bp-lg - 1) {
+  .home__sidebar {
+    padding: 0;
+    display: none;
+  }
+  .home__sidebar .sidebar__block:first-child {
+    display: none;
+  }
+  .home__sidebar .sidebar__block--scheduled {
+    display: none;
+  }
+}
+
+// Morning Affirmation modal overlay & dialog
+.affirmation-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: $pathpal-modal-overlay-bg;
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+
+  &.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.affirmation-modal {
+  position: relative;
+  width: 100%;
+  max-width: 489px;
+  background: $color-bg;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px $color-shadow-light;
+  overflow: auto;
+  max-height: 90vh;
+}
+
+.affirmation-modal__header {
+  position: relative;
+}
+
+.affirmation-modal__header-bg {
+  min-height: 145px;
+  background-image: url("../../images/morning-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  border-radius: 8px 8px 0 0;
+}
+
+.affirmation-modal__close {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid $pathpal-modal-close-color;
+  border-radius: 50%;
+  color: $pathpal-modal-close-color;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  background: transparent;
+  padding: 3px;
+
+  &:hover {
+    background: $color-bg;
+  }
+  @include focus-visible-outline;
+}
+
+.affirmation-modal__body {
+  padding: 35px 32px 40px;
+}
+
+.affirmation-modal__title {
+  margin: 0 0 12px;
+  font-size: $font-size-modal-title;
+}
+
+.affirmation-modal__desc {
+  margin: 0 0 20px;
+  font-size: $font-size-card-small;
+  color: $pathpal-grey-color;
+}
+
+.affirmation-modal__label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: $font-size-card-small;
+}
+
+.affirmation-modal__select-wrap {
+  position: relative;
+  margin-bottom: 20px;
+
+  &.is-open .affirmation-modal__dropdown {
+    margin-top: 10px;
+    box-shadow: 0 1px 3px $color-shadow-light;
+  }
+}
+
+.affirmation-modal__select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: $font-size-card-small;
+  color: $pathpal-black-color;
+  background: $color-bg;
+  border: 1px solid $grey-inactive-color;
+  border-radius: 8px;
+  box-shadow: $pathpal-select-shadow;
+  cursor: pointer;
+  appearance: none;
+  text-align: left;
+  transition: border-radius 0.15s ease, border-color 0.15s ease;
+
+  .affirmation-modal__select-text {
+    color: $pathpal-grey-disabled-color;
+  }
+  @include focus-visible-outline;
+}
+
+.affirmation-modal__select-chevron {
+  font-size: 6px;
+  color: $pathpal-grey-disabled-color;
+  transition: transform 0.2s ease;
+}
+
+.affirmation-modal__select-wrap.is-open .affirmation-modal__select-chevron {
+  transform: rotate(180deg);
+}
+
+.affirmation-modal__dropdown {
+  margin: 4px 0 0;
+  padding: 0;
+  background: $color-bg;
+  border: 1px solid $grey-inactive-color;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px $color-shadow-light;
+  list-style: none;
+  max-height: 220px;
+  overflow-y: auto;
+
+  &[hidden] {
+    display: none !important;
+  }
+  &:not([hidden]) {
+    display: block;
+  }
+}
+
+.affirmation-modal__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  font-size: $font-size-card-small;
+  color: $pathpal-black-color;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  border-bottom: 1px solid $grey-inactive-color;
+
+  &:last-child {
+    border-bottom: none;
+  }
+  &:hover {
+    background: $pathpal-affirmation-option-alt-bg;
+  }
+  &--selected {
+    color: $color-primary;
+    background: $color-bg;
+
+    &:hover {
+      background: $color-bg;
+    }
+  }
+}
+
+.affirmation-modal__check {
+  display: none;
+  margin-left: 8px;
+  color: $color-primary;
+  flex-shrink: 0;
+}
+
+.affirmation-modal__option--selected .affirmation-modal__check {
+  display: inline;
+}
+
+.affirmation-modal__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  margin-left: 8px;
+  font-size: 0.75rem;
+  color: $pathpal-affirmation-live-text;
+  font-weight: 500;
+  background: $pathpal-affirmation-live-bg;
+  border-radius: 999px;
+}
+
+.affirmation-modal__live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: $color-error;
+  flex-shrink: 0;
+}
+
+.affirmation-modal__cta {
+  width: 100%;
+}

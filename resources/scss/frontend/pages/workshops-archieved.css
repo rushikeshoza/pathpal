@@ -1,0 +1,109 @@
+.home__main--workshops-details .session-card {
+  max-width: 100%;
+  margin: clamp(31px, calc(31px + 0 * (100vw - 375px) / 1137), 31px) 0;
+}
+.home__main--workshops-details .session-card__content {
+  margin: clamp(17px, calc(17px + 0 * (100vw - 375px) / 1137), 17px) 0 clamp(30px, calc(30px + 0 * (100vw - 375px) / 1137), 30px);
+}
+.home__main--workshops-details .session-card__content p {
+  margin: 0;
+  font-size: clamp(14px, calc(14px + 0 * (100vw - 375px) / 1137), 14px);
+  line-height: clamp(22px, calc(22px + 0 * (100vw - 375px) / 1137), 22px);
+}
+.home__main--workshops-details .session-card__content p:not(:last-child) {
+  margin-bottom: clamp(25px, calc(25px + 0 * (100vw - 375px) / 1137), 25px);
+}
+.home__main--workshops-details .session-card__content p:last-child {
+  margin-bottom: 0;
+}
+.home__main--workshops-details .session-card__price {
+  background-color: #f4f6f8;
+  color: #573eff;
+  display: inline-flex;
+  font-size: clamp(14px, calc(14px + 0 * (100vw - 375px) / 1137), 14px);
+  line-height: clamp(18px, calc(18px + 0 * (100vw - 375px) / 1137), 18px);
+  border-radius: clamp(8px, calc(8px + 0 * (100vw - 375px) / 1137), 8px);
+  padding: clamp(10px, calc(10px + 0 * (100vw - 375px) / 1137), 10px) clamp(8px, calc(8px + 0 * (100vw - 375px) / 1137), 8px);
+}
+.home__main--workshops-details .session-card__name {
+  font-size: clamp(16px, calc(16px + 0 * (100vw - 375px) / 1137), 16px);
+  line-height: clamp(22px, calc(22px + 0 * (100vw - 375px) / 1137), 22px);
+  margin-right: clamp(27px, calc(27px + 0 * (100vw - 375px) / 1137), 27px);
+}
+.home__main--workshops-details .session-card__time {
+  font-size: clamp(16px, calc(16px + 0 * (100vw - 375px) / 1137), 16px);
+  line-height: clamp(22px, calc(22px + 0 * (100vw - 375px) / 1137), 22px);
+  color: #777b85;
+}
+.home__main--workshops-details .session-card__header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  row-gap: clamp(8px, calc(8px + 0 * (100vw - 375px) / 1137), 8px);
+}
+.home__main--workshops-details .session-card__actions {
+  display: flex;
+  gap: clamp(10px, calc(10px + 0 * (100vw - 375px) / 1137), 10px);
+  align-items: center;
+}
+.home__main--workshops-details .home__workshops-heading-content-left-content {
+  display: flex;
+  gap: clamp(11px, calc(11px + 0 * (100vw - 375px) / 1137), 11px);
+  align-items: center;
+}
+.home__main--workshops-details .home__workshops-heading-content-left p {
+  margin-bottom: 0;
+  color: #573eff;
+  font-size: clamp(14px, calc(14px + 0 * (100vw - 375px) / 1137), 14px);
+  line-height: clamp(22px, calc(22px + 0 * (100vw - 375px) / 1137), 22px);
+}
+
+@media (min-width: 1025px) {
+  .home__main--workshops-details .card--type-10 .card__image {
+    max-width: 19.841vw;
+  }
+  .home__main--workshops-details .home__workshops-heading-content {
+    display: flex;
+    justify-content: space-between;
+    gap: clamp(10px, calc(10px + 0 * (100vw - 375px) / 1137), 10px);
+    align-items: center;
+    row-gap: clamp(15px, calc(15px + 0 * (100vw - 375px) / 1137), 15px);
+  }
+  .home__main--workshops-details .home__workshops-heading-content .home__workshops-heading-content-left {
+    display: flex;
+    align-items: center;
+    gap: clamp(36px, calc(36px + 0 * (100vw - 375px) / 1137), 36px);
+  }
+}
+@media (min-width: 1200px) {
+  .home__main--workshops-details .card.session-card {
+    margin-top: clamp(36px, calc(36px + 0 * (100vw - 375px) / 1137), 36px);
+    max-width: 43.981vw;
+    margin-bottom: clamp(39px, calc(39px + 0 * (100vw - 375px) / 1137), 39px);
+  }
+}
+@media (max-width: 1024px) {
+  .home__main--workshops-details .card--type-10 {
+    padding: clamp(26px, calc(26px + 0 * (100vw - 375px) / 1137), 26px) clamp(25px, calc(25px + 0 * (100vw - 375px) / 1137), 25px);
+  }
+  .home__main--workshops-details .card--type-10 .card__image {
+    max-width: 100%;
+    margin-bottom: clamp(29px, calc(29px + 0 * (100vw - 375px) / 1137), 29px);
+  }
+  .home__main--workshops-details .card--type-10 .card__image img {
+    width: 100%;
+  }
+  .home__main--workshops-details .home__workshops-heading-buttons--mobile {
+    margin-left: auto;
+  }
+  .home__main--workshops-details .home__workshops-heading-content .home__workshops-heading-buttons {
+    display: none;
+  }
+}
+@media (max-width: 768px) {
+  .home__main--workshops-details .home__greeting-title {
+    margin: clamp(20px, calc(20px + 0 * (100vw - 375px) / 1137), 20px) 0 clamp(13px, calc(13px + 0 * (100vw - 375px) / 1137), 13px);
+  }
+}
+
+/*# sourceMappingURL=workshops-details.css.map */
